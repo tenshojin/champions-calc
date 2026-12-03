@@ -510,7 +510,8 @@ const T = {
     tipTie: '同速：每回合随机决定谁先动', tipFaster: (n, f) => `比你快 ${n} → ${f ? '对方先动' : '戏法空间里你先动'}`, tipSlower: (n, f) => `比你慢 ${n} → ${f ? '戏法空间里对方先动' : '你先动'}`,
     tipHow: '鼠标移到条目上，或在手机上点一下条目，可以看到这条速度线是怎么算出来的。',
     built: (d, n, m) => `数据整理于 ${d} · 共 ${n} 只宝可梦（另含 ${m} 种超级进化形态）`,
-    footer: '伤害公式：<a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a>（已按宝可梦冠军规则计算，含 12 月 2 日的平衡调整）· 可用宝可梦与招式：<a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> 的 M-D 数据 · 双打常用配置与概率：<a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> M-D 双打统计（使用率前 50）· 单打常用配置与概率：<a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> 单打对战数据（使用率前 50，含性格与能力点分配）· 推荐性格与能力点：Smogon 分析 · 名称：<a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>双打的百分比来自 Pikalytics 收集的对战，并非游戏内官方数据；M-D 刚开始，样本还比较少。单打的数据赛季标在每只宝可梦旁边：M-D 赛季的单打统计公布前，沿用 M-C 赛季的数据。没有统计的宝可梦按种族值自动填入配置。',
+    footer: '伤害公式：<a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a>（已按宝可梦冠军规则计算，含 12 月 2 日的平衡调整）· 可用宝可梦与招式：<a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> 的 M-D 数据 · 双打常用配置与概率：<a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> M-D 双打统计（使用率前 50）· 单打常用配置与概率：<a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> 单打对战数据（使用率前 50，含性格与能力点分配）· 推荐性格与能力点：Smogon 分析 · 名称：<a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>双打的百分比来自 Pikalytics 收集的对战，并非游戏内官方数据；M-D 刚开始，样本还比较少。单打的数据赛季标在每只宝可梦旁边。没有统计的宝可梦按种族值自动填入配置。',
+    singlesPrev: (r, old) => `${r} 赛季的单打统计公布前，单打沿用 ${old} 赛季的数据。`,
   },
   ja: {
     docTitle: 'チャンピオンズ ダメ計', title: '<em class="nw">チャンピオンズ</em><span class="nw">ダメ計</span>', langAria: '言語',
@@ -583,7 +584,8 @@ const T = {
     tipTie: '同速：ターンごとにランダムで先攻が決まる', tipFaster: (n, f) => `あなたより ${n} 速い → ${f ? '相手が先に動く' : 'トリルではあなたが先'}`, tipSlower: (n, f) => `あなたより ${n} 遅い → ${f ? 'トリルでは相手が先' : 'あなたが先に動く'}`,
     tipHow: 'マウスを乗せるか、スマホではタップすると、そのラインの計算内容が表示されます。',
     built: (d, n, m) => `データ更新 ${d} · ポケモン${n}匹（ほかにメガシンカ${m}種）`,
-    footer: 'ダメージ計算式：<a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a>（ポケモンチャンピオンズのルールで計算、12月2日のバランス調整を反映）· 使えるポケモンとわざ：<a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> の M-D データ · ダブルの採用型と採用率：<a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> の M-D ダブル統計（使用率上位50）· シングルの採用型と採用率：<a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> のシングル対戦データ（使用率上位50、性格と能力ポイント配分を含む）· おすすめの性格と能力ポイント：Smogon の分析 · 名前：<a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>ダブルの数値は Pikalytics が集めた対戦によるもので、ゲーム内の公式データではありません。M-D は始まったばかりで、まだ対戦数が少なめです。シングルのデータのシーズンは各ポケモンの横に表示しています。M-D シーズンのシングル統計が出るまでは M-C シーズンのデータを使っています。データのないポケモンは種族値から型を自動で入れています。',
+    footer: 'ダメージ計算式：<a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a>（ポケモンチャンピオンズのルールで計算、12月2日のバランス調整を反映）· 使えるポケモンとわざ：<a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> の M-D データ · ダブルの採用型と採用率：<a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> の M-D ダブル統計（使用率上位50）· シングルの採用型と採用率：<a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> のシングル対戦データ（使用率上位50、性格と能力ポイント配分を含む）· おすすめの性格と能力ポイント：Smogon の分析 · 名前：<a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>ダブルの数値は Pikalytics が集めた対戦によるもので、ゲーム内の公式データではありません。M-D は始まったばかりで、まだ対戦数が少なめです。シングルのデータのシーズンは各ポケモンの横に表示しています。データのないポケモンは種族値から型を自動で入れています。',
+    singlesPrev: (r, old) => `${r} シーズンのシングル統計が出るまでは、シングルは ${old} シーズンのデータを使っています。`,
   },
   en: {
     docTitle: 'Champions Damage Calc', title: '<em class="nw">Champions</em> <span class="nw">Damage</span> <em class="nw">Calc</em>', langAria: 'Language',
@@ -657,7 +659,8 @@ const T = {
     tipTie: 'Speed tie: random order each turn', tipFaster: (n, f) => `${n} faster than you → ${f ? 'they move first' : 'you move first under Trick Room'}`, tipSlower: (n, f) => `${n} slower than you → ${f ? 'they move first under Trick Room' : 'you move first'}`,
     tipHow: 'Hover over an entry, or tap it on a phone, to see how that Speed is worked out.',
     built: (d, n, m) => `Data compiled ${d} · ${n} Pokémon (plus ${m} Mega forms)`,
-    footer: 'Damage formula: <a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a> (using Pokémon Champions rules, including the December 2 balance changes) · Legal Pokémon and moves: <a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> Reg M-D data · Doubles sets and usage: <a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> Reg M-D doubles stats (top 50) · Singles sets and usage: <a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> singles battle data (top 50, with natures and stat point spreads) · Suggested natures and spreads: Smogon analyses · Names: <a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>Doubles percentages come from battles collected by Pikalytics, not official in-game data; Reg M-D has only just started, so the sample is still small. The season of each singles dataset is shown next to the Pokémon: until singles stats for the Reg M-D season are out, the Reg M-C season data is used. Pokémon without usage data get a set built from their base stats.',
+    footer: 'Damage formula: <a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a> (using Pokémon Champions rules, including the December 2 balance changes) · Legal Pokémon and moves: <a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a> Reg M-D data · Doubles sets and usage: <a href="https://www.pikalytics.com/pokedex/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics</a> Reg M-D doubles stats (top 50) · Singles sets and usage: <a href="https://gamewith.ai/pokemon-champions/zh-hans/usage-ranking" target="_blank" rel="noopener">GameWith</a> singles battle data (top 50, with natures and stat point spreads) · Suggested natures and spreads: Smogon analyses · Names: <a href="https://github.com/PokeAPI/pokeapi" target="_blank" rel="noopener">PokeAPI</a><br>Doubles percentages come from battles collected by Pikalytics, not official in-game data; Reg M-D has only just started, so the sample is still small. The season of each singles dataset is shown next to the Pokémon. Pokémon without usage data get a set built from their base stats.',
+    singlesPrev: (r, old) => ` Until singles stats for the Reg ${r} season are out, singles uses Reg ${old} season data.`,
   },
 };
 const t = (k, ...a) => { const v = k in T[LANG] ? T[LANG][k] : T.zh[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -677,8 +680,9 @@ const TERRAIN_AB = {'Electric Surge': 'Electric', 'Grassy Surge': 'Grassy', 'Psy
 const TOGGLE_AB = new Set(['Flash Fire', 'Unburden', 'Plus', 'Minus', 'Stakeout', 'Analytic', 'Slow Start', 'Supreme Overlord', 'Protosynthesis', 'Quark Drive', 'Electromorphosis', 'Wind Power', 'Swarm', 'Blaze', 'Torrent', 'Overgrow', 'Multiscale', 'Shadow Shield', 'Special Order']);
 // abilities that are in effect as soon as the Pokémon is out (Special Order: +1 SpA each time it enters / Mega Evolves)
 const AUTO_ON = new Set(['Slow Start', 'Special Order']);
-// usage data per format: doubles already from Reg M-D, singles still from the last M-C season
-const USAGE_REG = {doubles: 'M-D', singles: 'M-C'};
+// the regulation the usage numbers come from (the weekly data refresh writes them into D.meta)
+const REG = 'M-D';
+const USAGE_REG = {doubles: D.meta.usageReg || REG, singles: D.meta.usageRegS || 'M-C'};
 // held items that give their holder a status at the end of its first turn
 const ORB_STATUS = {'Toxic Orb': 'tox', 'Flame Orb': 'brn'};
 const AUTO_EXCLUDE = new Set(['Hyper Beam', 'Giga Impact', 'Explosion', 'Self-Destruct', 'Final Gambit', 'Dream Eater', 'Focus Punch', 'Sky Attack', 'Solar Beam', 'Solar Blade', 'Meteor Beam', 'Skull Bash', 'Razor Wind', 'Future Sight', 'Belch', 'Steel Beam', 'Mind Blown', 'Last Resort', 'Fling', 'Natural Gift', 'Spit Up', 'Synchronoise', 'Burn Up', 'Doom Desire', 'Shell Trap', 'Beak Blast', 'Hyper Drill']);
@@ -1010,7 +1014,7 @@ function renderChrome() {
   for (const l of Object.keys(LANGS)) $('lang-' + l).setAttribute('aria-pressed', String(LANG === l));
   // on the public website (not inside the Android app) offer the APK download page
   const showDl = /github\.io$/.test(location.hostname) && !/; wv\)/.test(navigator.userAgent);
-  $('footerText').innerHTML = (showDl ? `<a class="dlpill" href="download/">${t('androidDl')}</a> ` : '') + `<button type="button" class="fbpill" id="fbBtn">${t('feedback')}</button><br>` + t('footer');
+  $('footerText').innerHTML = (showDl ? `<a class="dlpill" href="download/">${t('androidDl')}</a> ` : '') + `<button type="button" class="fbpill" id="fbBtn">${t('feedback')}</button><br>` + t('footer') + (USAGE_REG.singles !== REG ? t('singlesPrev', REG, USAGE_REG.singles) : '');
   $('buildInfo').textContent = t('built', D.meta.built, D.species.filter(s => !s.m).length, D.species.filter(s => s.m).length);
 }
 
