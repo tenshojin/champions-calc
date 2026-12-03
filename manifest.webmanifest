@@ -1,7 +1,7 @@
 {
   "name": "冠军伤害计算器",
   "short_name": "冠军伤害计算",
-  "description": "宝可梦冠军 M-C 规则伤害计算器（单打/双打，中文・日本語・English）",
+  "description": "宝可梦冠军 M-D 规则伤害计算器（单打/双打，中文・日本語・English）",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
