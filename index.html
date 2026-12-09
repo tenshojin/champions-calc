@@ -53,7 +53,7 @@
   --good:#35C773; --good-soft:#123221; --bad:#FF6E63; --bad-soft:#3B1B1F;
   --shadow:none; color-scheme:dark;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -205,11 +205,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mslot{min-width:0;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 9px;text-align:left;display:flex;flex-direction:column;gap:3px;border-left:4px solid var(--tc,var(--line))}
 .mslot .mn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mslot .mm{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.mslot .mm{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:11.5px;color:var(--muted)}
 .mslot.empty .mn{color:var(--muted);font-weight:500}
 
 /* boosts/status */
 .boosts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media (max-width:469px), (min-width:1000px){ .boosts{grid-template-columns:repeat(6,minmax(0,1fr))} .bst{grid-column:span 2} .bst:nth-child(4){grid-column:2 / span 2} }
 .bst{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:5px 2px;background:var(--panel2)}
 .bst .bl{font-size:11px;color:var(--muted);font-weight:600}
 .bst .bc{display:flex;align-items:center;gap:2px}
@@ -222,7 +223,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* results */
 .results{padding:12px 12px 6px}
-.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin-bottom:8px}
+.rhead .rseg{margin-left:auto}
 .rhead h2{margin:0;font-size:15px;font-weight:800}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--panel2)}
 .seg button{border:0;background:none;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -262,7 +264,7 @@ body[data-dir="0"] .dirblock[data-d="1"], body[data-dir="1"] .dirblock[data-d="0
 .fgroup{display:flex;flex-direction:column;gap:6px}
 .fgroup + .fgroup{margin-top:12px}
 .fgroup .lb{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.06em}
-.sidecols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sidecols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .sidecol{border-radius:10px;padding:8px;background:var(--panel2)}
 .sidecol h4{margin:0 0 6px;font-size:12px}
 .sidecol.us h4{color:var(--us)} .sidecol.them h4{color:var(--them)}
@@ -547,9 +549,10 @@ body[data-view="team"] .views{position:sticky;top:env(safe-area-inset-top,0px);z
 .vshint{margin:8px 2px 4px}
 .hz{margin-top:8px;display:flex;flex-direction:column;gap:5px}
 .hz .hzl{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em}
-.hzs{align-items:center;padding:1px}
-.hzs .hzn{font-size:11.5px;color:var(--muted);padding:0 4px 0 7px;white-space:nowrap}
-.hzs button{padding:2px 8px;font-size:12px}
+.hzr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.hzr .hzn{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.hzs{padding:1px}
+.hzs button{padding:2px 9px;font-size:12px}
 .simcard{padding:12px}
 .simhead{display:flex;align-items:center;gap:8px}
 .simhead h2{margin:0;font-size:15px;font-weight:800}
@@ -808,9 +811,10 @@ const T = {
     vsView: '对照', detView: '详细', vsAria: '结果显示方式', vsSub: f => `打 ${f}`, vsPick: w => `换${w}的宝可梦`,
     vsHint: '点招式看详细：16 个伤害随机数、会心、帮助、命中次数等。',
     fxLbl: '场上', fxNone: '无', fxGo: '修改', fxSet: '设置天气、帮助、撒菱等', accTag: a => `命中 ${a}`, hhChip: '帮助（队友）',
-    hazT: '入场伤害', spikes: '撒菱', spikesN: n => `撒菱×${n}`,
-    hazNote: '开启隐形岩或撒菱后，击倒判断会先扣掉这一侧宝可梦入场时受到的伤害（魔法防守不受影响；撒菱对飞行属性、飘浮和气球无效）。',
-    hazTag: (sr, sp) => (sr && sp ? '（含隐形岩和撒菱）' : sr ? '（含隐形岩）' : '（含撒菱）'),
+    hazT: '入场陷阱', spikes: '撒菱', spikesN: n => `撒菱×${n}`, tspikes: '毒菱', tspikesN: n => `毒菱×${n}`,
+    hazNote: '开启隐形岩或撒菱后，击倒判断会先扣掉这一侧宝可梦入场时受到的伤害（魔法防守不受影响；撒菱对飞行属性、飘浮和气球无效）。毒菱让上场的宝可梦中毒（两层为剧毒），之后每回合的毒伤也算进击倒判断；毒属性、钢属性、不着地、穿厚底靴或已有异常状态的不会中毒。',
+    hazTag: (sr, sp, ts) => '（含' + [sr && '隐形岩', sp && '撒菱', ts && '毒菱'].filter(Boolean).join('、').replace(/、([^、]*)$/, '和$1') + '）',
+    tspkNote: k => `毒菱：上场时会${k === 'tox' ? '中剧毒' : '中毒'}，计算已按此算。`,
     subChip: '有替身', subShort: '替身', subOpp: '对方有替身', subKo: k => `破替身后${k}`,
     subSure: hp => `对方有替身（${hp} HP）：这一招一下就能打破替身。打破替身的那一下不伤本体，上面的击倒数从替身破掉之后算起。`,
     subChance: (p, hp) => `对方有替身（${hp} HP）：这一招有 ${p} 的概率一下打破替身。打破替身的那一下不伤本体，上面的击倒数从替身破掉之后算起。`,
@@ -818,19 +822,19 @@ const T = {
     subMulti: (hp, lo, hi) => `对方有替身（${hp} HP）：连续招式先打破替身，剩下的几下打到本体（共 ${lo}–${hi}%）。`,
     subPass: '这一招无视替身（声音招式或穿透），直接打到本体。',
     // battle simulation
-    simTitle: '对打模拟', simBeta: '测试版', simOpen: '开始模拟', simClose: '收起', simRunning: p => `模拟中… ${p}%`,
+    simTitle: '对战模拟', simBeta: '测试版', simOpen: '开始模拟', simClose: '收起', simRunning: p => `模拟中… ${p}%`,
     simIntro: '让两只按现在的设定一对一打到有一方倒下：谁先动、每回合打掉多少、几回合分出胜负、双方各自赢的概率。',
     simLuck: '算上命中率、畏缩和追加效果', simIntim: a => `开场发动${a}`, simReset: '出招全部改回自动',
     simWin: i => `${i ? '对手' : '我方'}赢`, simDraw: '同归于尽', simOpenEnd: n => `${n} 回合内没分出胜负`,
     simLikely: (n, i, p) => `最可能：第 ${n} 回合${i ? '对手' : '我方'}倒下（${p}）`, simLeft: (i, p) => `${i ? '对手' : '我方'}赢的时候平均剩 ${p} HP`,
     simTurn: n => `第 ${n} 回合`, simAlive: p => `还在打的 ${p}`, simStart: '开场', simAuto: '自动', simAutoIs: m => `自动 · ${m}`,
-    simPlanAria: (w, n) => `${w}第 ${n} 回合的招式`, simFirst: '先动', simHaz: p => `入场伤害 −${p}%`,
+    simPlanAria: (w, n) => `${w}第 ${n} 回合的招式`, simFirst: '先动', simHaz: p => `入场伤害 −${p}%`, simTspk: k => `毒菱 → ${k === 'tox' ? '剧毒' : '中毒'}`,
     simHp: (lo, hi) => (lo === hi ? `剩 ${lo}%` : `剩 ${lo}–${hi}%`), simKo: p => `这回合倒下 ${p}`, simDealt: (lo, hi) => (lo === hi ? `打掉 ${lo}%` : `打掉 ${lo}–${hi}%`),
     simEv: {miss: '没打中', blocked: '被守住', immune: '没有效果', fail: '失败', flinch: '畏缩，没能行动', slp: '睡着，没能行动', frz: '冻住，没能行动', para: '麻痹，没能行动',
       rech: '要休息一回合', charge: '蓄力', prot: '守住成功', subMade: '做出替身', heal: '回复', boost: '能力提升', noeff: '效果没有模拟', subHit: '打在替身上', subBroke: '打破替身',
       knock: '打掉道具', locked: '被讲究道具锁定', drop: '降低对方能力', endure: '摆好挺住的架势'},
     simHold: n => `对方靠${n}撑住`, simDisg: n => `打破${n}`, simWp: n => `对方的${n}发动`, simBounce: n => `被${n}反弹`, simGave: s => `对方${s}`,
-    simNotes: '按回合模拟一万场：伤害随机数、先后手（优先度、速度、戏法空间）、命中、畏缩、追加效果、能力变化、守住、替身、击掌奇袭、突袭、异常状态、常见道具和特性，以及回合结束时天气、场地和异常状态的伤害。没有模拟：会心一击、混乱、交换、挑衅之类的招式，以及用招式布置的天气、场地、墙和顺风。这里已经开着的天气、场地、戏法空间、墙、顺风和帮助按每回合都有效算。选「自动」时每回合用最接近打倒对方的招式（有击掌奇袭会在第 1 回合先用）。',
+    simNotes: '按回合模拟一万场：伤害随机数、先后手（优先度、速度、戏法空间）、命中、畏缩、追加效果、能力变化、守住、替身、击掌奇袭、突袭、异常状态、常见道具和特性、开场的隐形岩、撒菱和毒菱，以及回合结束时天气、场地和异常状态的伤害。没有模拟：会心一击、混乱、交换、挑衅之类的招式，以及用招式布置的天气、场地、墙和顺风。这里已经开着的天气、场地、戏法空间、墙、顺风和帮助按每回合都有效算。选「自动」时每回合用最接近打倒对方的招式（有击掌奇袭会在第 1 回合先用）。',
     simNone: '两边都没有能用的招式。',
   },
   ja: {
@@ -986,9 +990,10 @@ const T = {
     vsView: '一覧', detView: '詳細', vsAria: '結果の表示', vsSub: f => `→ ${f}`, vsPick: w => `${w}のポケモンを変える`,
     vsHint: 'わざをタップすると詳細（16 個の乱数・急所・てだすけ・ヒット数など）。',
     fxLbl: '場', fxNone: 'なし', fxGo: '変更', fxSet: '天気・てだすけ・まきびしなどを設定', accTag: a => `命中 ${a}`, hhChip: 'てだすけ（味方）',
-    hazT: '設置技', spikes: 'まきびし', spikesN: n => `まきびし×${n}`,
-    hazNote: 'ステルスロック・まきびしをオンにすると、確定数にその側のポケモンが登場時に受けるダメージを含めます（マジックガードは受けません。まきびしはひこうタイプ・ふゆう・ふうせんには無効）。',
-    hazTag: (sr, sp) => (sr && sp ? '（ステロ・まきびし込み）' : sr ? '（ステロ込み）' : '（まきびし込み）'),
+    hazT: '設置技', spikes: 'まきびし', spikesN: n => `まきびし×${n}`, tspikes: 'どくびし', tspikesN: n => `どくびし×${n}`,
+    hazNote: 'ステルスロック・まきびしをオンにすると、確定数にその側のポケモンが登場時に受けるダメージを含めます（マジックガードは受けません。まきびしはひこうタイプ・ふゆう・ふうせんには無効）。どくびしは登場したポケモンをどく（2 回まくともうどく）にし、毎ターンのどくダメージも確定数に含めます。どく・はがねタイプ、地面にいない、あつぞこブーツ、すでに状態異常のポケモンはどくになりません。',
+    hazTag: (sr, sp, ts) => '（' + [sr && 'ステロ', sp && 'まきびし', ts && 'どくびし'].filter(Boolean).join('・') + '込み）',
+    tspkNote: k => `どくびし：登場時に${k === 'tox' ? 'もうどく' : 'どく'}になります（計算に反映済み）。`,
     subChip: 'みがわり中', subShort: 'みがわり', subOpp: '相手がみがわり中', subKo: k => `みがわり後${k}`,
     subSure: hp => `相手のみがわり（HP ${hp}）：この技なら 1 発で壊せます。壊した 1 発は本体に当たらないので、上の確定数はみがわりが壊れた後から数えています。`,
     subChance: (p, hp) => `相手のみがわり（HP ${hp}）：この技で 1 発で壊せる確率は ${p}。壊した 1 発は本体に当たらないので、上の確定数はみがわりが壊れた後から数えています。`,
@@ -996,19 +1001,19 @@ const T = {
     subMulti: (hp, lo, hi) => `相手のみがわり（HP ${hp}）：連続技はまずみがわりを壊し、残りのヒットが本体に当たります（合計 ${lo}–${hi}%）。`,
     subPass: 'この技はみがわりを無視して本体に当たります（音技・すりぬけ）。',
     // battle simulation
-    simTitle: 'タイマン シミュレーション', simBeta: 'テスト版', simOpen: 'シミュレーション開始', simClose: '閉じる', simRunning: p => `計算中… ${p}%`,
+    simTitle: '対戦シミュレーション', simBeta: 'テスト版', simOpen: 'シミュレーション開始', simClose: '閉じる', simRunning: p => `計算中… ${p}%`,
     simIntro: '今の設定で 2 匹を 1 対 1 で戦わせ、どちらかが倒れるまでターンごとに計算します。先手、各ターンのダメージ、何ターンで決着するか、それぞれの勝率がわかります。',
     simLuck: '命中率・ひるみ・追加効果を含める', simIntim: a => `登場時の${a}`, simReset: 'わざをすべておまかせに戻す',
     simWin: i => `${i ? '相手' : '自分'}の勝ち`, simDraw: '相打ち', simOpenEnd: n => `${n} ターンで決着せず`,
     simLikely: (n, i, p) => `一番多いのは ${n} ターン目に${i ? '相手' : '自分'}が倒れる（${p}）`, simLeft: (i, p) => `${i ? '相手' : '自分'}が勝つときの残り HP は平均 ${p}`,
     simTurn: n => `${n} ターン目`, simAlive: p => `続いている対戦 ${p}`, simStart: '登場時', simAuto: 'おまかせ', simAutoIs: m => `おまかせ · ${m}`,
-    simPlanAria: (w, n) => `${w}の ${n} ターン目のわざ`, simFirst: '先手', simHaz: p => `設置技 −${p}%`,
+    simPlanAria: (w, n) => `${w}の ${n} ターン目のわざ`, simFirst: '先手', simHaz: p => `設置技 −${p}%`, simTspk: k => `どくびし → ${k === 'tox' ? 'もうどく' : 'どく'}`,
     simHp: (lo, hi) => (lo === hi ? `残り ${lo}%` : `残り ${lo}–${hi}%`), simKo: p => `このターンに倒れる ${p}`, simDealt: (lo, hi) => (lo === hi ? `与ダメージ ${lo}%` : `与ダメージ ${lo}–${hi}%`),
     simEv: {miss: '外れ', blocked: '守られた', immune: '効果なし', fail: '失敗', flinch: 'ひるんで動けない', slp: '眠っていて動けない', frz: '凍って動けない', para: 'しびれて動けない',
       rech: '反動で動けない', charge: 'ため', prot: 'まもる成功', subMade: 'みがわりを出した', heal: '回復', boost: '能力アップ', noeff: '効果は未対応', subHit: 'みがわりに当たった', subBroke: 'みがわりを壊した',
       knock: '道具をはたき落とした', locked: 'こだわりで固定', drop: '相手の能力を下げた', endure: 'こらえる体勢'},
     simHold: n => `相手が${n}で耐えた`, simDisg: n => `${n}を剥がした`, simWp: n => `相手の${n}発動`, simBounce: n => `${n}で跳ね返された`, simGave: s => `相手が${s}`,
-    simNotes: 'ターンごとに 1 万回シミュレーションします：ダメージ乱数、行動順（優先度・素早さ・トリックルーム）、命中、ひるみ、追加効果、能力変化、まもる、みがわり、ねこだまし、ふいうち、状態異常、主な道具と特性、ターン終了時の天気・フィールド・状態異常のダメージ。未対応：急所、こんらん、交代、ちょうはつなどの技、技で出す天気・フィールド・壁・おいかぜ。ここでオンにした天気・フィールド・トリックルーム・壁・おいかぜ・てだすけは毎ターン続く扱いです。「おまかせ」は毎ターン相手を倒すのに一番近いわざを使います（ねこだましがあれば 1 ターン目に使用）。',
+    simNotes: 'ターンごとに 1 万回シミュレーションします：ダメージ乱数、行動順（優先度・素早さ・トリックルーム）、命中、ひるみ、追加効果、能力変化、まもる、みがわり、ねこだまし、ふいうち、状態異常、主な道具と特性、登場時のステルスロック・まきびし・どくびし、ターン終了時の天気・フィールド・状態異常のダメージ。未対応：急所、こんらん、交代、ちょうはつなどの技、技で出す天気・フィールド・壁・おいかぜ。ここでオンにした天気・フィールド・トリックルーム・壁・おいかぜ・てだすけは毎ターン続く扱いです。「おまかせ」は毎ターン相手を倒すのに一番近いわざを使います（ねこだましがあれば 1 ターン目に使用）。',
     simNone: 'どちらも使えるわざがありません。',
   },
   en: {
@@ -1166,9 +1171,10 @@ const T = {
     vsView: 'Both', detView: 'Details', vsAria: 'How results are shown', vsSub: f => `vs ${f}`, vsPick: w => (w === 'You' ? 'Change your Pokémon' : "Change the opponent's Pokémon"),
     vsHint: 'Tap a move for details: the 16 damage rolls, crits, Helping Hand, number of hits and more.',
     fxLbl: 'Field', fxNone: 'None', fxGo: 'Edit', fxSet: 'Set weather, Helping Hand, Spikes…', accTag: a => `${a}% acc.`, hhChip: 'Helping Hand (ally)',
-    hazT: 'Entry hazards', spikes: 'Spikes', spikesN: n => `Spikes ×${n}`,
-    hazNote: "With Stealth Rock or Spikes on, KO counts first take off what that side's Pokémon loses coming in (not with Magic Guard; Spikes miss Flying types, Levitate and Air Balloon).",
-    hazTag: (sr, sp) => (sr && sp ? ' after Stealth Rock and Spikes' : sr ? ' after Stealth Rock' : ' after Spikes'),
+    hazT: 'Entry hazards', spikes: 'Spikes', spikesN: n => `Spikes ×${n}`, tspikes: 'Toxic Spikes', tspikesN: n => `Toxic Spikes ×${n}`,
+    hazNote: "With Stealth Rock or Spikes on, KO counts first take off what that side's Pokémon loses coming in (not with Magic Guard; Spikes miss Flying types, Levitate and Air Balloon). Toxic Spikes poison it coming in (two layers: badly poisoned) and the poison damage each turn counts too; Poison and Steel types, Pokémon off the ground, with Heavy-Duty Boots or already statused are not poisoned.",
+    hazTag: (sr, sp, ts) => ' after ' + [sr && 'Stealth Rock', sp && 'Spikes', ts && 'Toxic Spikes'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1'),
+    tspkNote: k => `Toxic Spikes: ${k === 'tox' ? 'badly poisoned' : 'poisoned'} on entry (counted in the calc).`,
     subChip: 'Behind a Substitute', subShort: 'Substitute', subOpp: 'Target has a Substitute', subKo: k => `${k} after Sub`,
     subSure: hp => `Target's Substitute (${hp} HP): this move always breaks it in one hit. That hit does not reach the Pokémon, so the KO count above starts once the Substitute is gone.`,
     subChance: (p, hp) => `Target's Substitute (${hp} HP): ${p} chance this move breaks it in one hit. That hit does not reach the Pokémon, so the KO count above starts once the Substitute is gone.`,
@@ -1182,13 +1188,13 @@ const T = {
     simWin: i => (i ? 'Opponent wins' : 'You win'), simDraw: 'Both faint', simOpenEnd: n => `Not over after ${n} turns`,
     simLikely: (n, i, p) => `Most likely: ${i ? "the opponent's Pokémon" : 'yours'} faints on turn ${n} (${p})`, simLeft: (i, p) => `When ${i ? 'the opponent wins' : 'you win'}, ${p} HP is left on average`,
     simTurn: n => `Turn ${n}`, simAlive: p => `${p} of battles still going`, simStart: 'On entry', simAuto: 'Auto', simAutoIs: m => `Auto · ${m}`,
-    simPlanAria: (w, n) => `${w}: move on turn ${n}`, simFirst: 'First', simHaz: p => `Hazards −${p}%`,
+    simPlanAria: (w, n) => `${w}: move on turn ${n}`, simFirst: 'First', simHaz: p => `Hazards −${p}%`, simTspk: k => `Toxic Spikes → ${k === 'tox' ? 'badly poisoned' : 'poisoned'}`,
     simHp: (lo, hi) => (lo === hi ? `${lo}% left` : `${lo}–${hi}% left`), simKo: p => `Faints this turn ${p}`, simDealt: (lo, hi) => (lo === hi ? `Dealt ${lo}%` : `Dealt ${lo}–${hi}%`),
     simEv: {miss: 'Missed', blocked: 'Blocked', immune: 'No effect', fail: 'Failed', flinch: 'Flinched', slp: 'Asleep', frz: 'Frozen', para: 'Fully paralyzed',
       rech: 'Recharging', charge: 'Charging', prot: 'Protected', subMade: 'Made a Substitute', heal: 'Healed', boost: 'Raised its stats', noeff: 'Effect not simulated', subHit: 'Hit the Substitute', subBroke: 'Broke the Substitute',
       knock: 'Knocked off the item', locked: 'Locked in by its Choice item', drop: "Lowered the target's stats", endure: 'Braced itself'},
     simHold: n => `Target held on with ${n}`, simDisg: n => `Broke ${n}`, simWp: n => `Target's ${n} activated`, simBounce: n => `Bounced back by ${n}`, simGave: s => `Inflicted ${s.toLowerCase()}`,
-    simNotes: 'Simulated turn by turn, 10,000 times: damage rolls, move order (priority, Speed, Trick Room), accuracy, flinches, added effects, stat changes, Protect, Substitute, Fake Out, Sucker Punch, status conditions, common items and abilities, and end-of-turn weather, terrain and status damage. Not simulated: critical hits, confusion, switching, moves like Taunt, and weather, terrain, screens or Tailwind set up by moves. Weather, terrain, Trick Room, screens, Tailwind and Helping Hand switched on here count for every turn. "Auto" picks the move that comes closest to a KO each turn (Fake Out first on turn 1 if it has it).',
+    simNotes: 'Simulated turn by turn, 10,000 times: damage rolls, move order (priority, Speed, Trick Room), accuracy, flinches, added effects, stat changes, Protect, Substitute, Fake Out, Sucker Punch, status conditions, common items and abilities, Stealth Rock, Spikes and Toxic Spikes on entry, and end-of-turn weather, terrain and status damage. Not simulated: critical hits, confusion, switching, moves like Taunt, and weather, terrain, screens or Tailwind set up by moves. Weather, terrain, Trick Room, screens, Tailwind and Helping Hand switched on here count for every turn. "Auto" picks the move that comes closest to a KO each turn (Fake Out first on turn 1 if it has it).',
     simNone: 'Neither side has a move it can use.',
   },
 };
@@ -1391,7 +1397,7 @@ function mkPokemon(i, role) {
   const maxHP = statsOf(s).hp;
   return new C.Pokemon(gen, name, {
     level: 50, nature: s.nature, evs: {...s.sp}, ability: calcAb(s), item: s.item || undefined,
-    boosts: {...s.boosts}, status: s.status || '', curHP: Math.max(1, Math.round(maxHP * s.hp / 100)), abilityOn: !!s.abOn,
+    boosts: {...s.boosts}, status: stOf(i), curHP: Math.max(1, Math.round(maxHP * s.hp / 100)), abilityOn: !!s.abOn,
     flashFireBoost: !!s.ff && ffCarry(s), alliesFainted: Math.min(s.faint || 0, maxFaint()),
     ...(tyChanged(s) ? {overrides: {types: calcTypes(s)}} : {}),
   });
@@ -1479,6 +1485,18 @@ function hazDmg(i) {
   if (h.sp) d += Math.floor(mx / [0, 8, 6, 4][h.sp]);
   return d;
 }
+// Toxic Spikes on side i poison its Pokémon coming in (two layers: badly). Not one off the ground, a Poison type (it
+// takes them away), a Steel type, one with Heavy-Duty Boots or a status already, an ability or Misty Terrain that
+// stops it, or a Lum or Pecha Berry (cured at once)
+function tspikesSt(i) {
+  const n = Math.max(0, Math.min(2, (S.field.sides[i] || {}).tspikes | 0)), s = S.sides[i], ab = abilityOf(s), ts = typesOf(s);
+  if (!n || s.status || s.item === 'Heavy-Duty Boots' || !grounded(i) || ts.includes('Poison') || ts.includes('Steel')) return '';
+  if (['Immunity', 'Pastel Veil', 'Purifying Salt', 'Comatose'].includes(ab) || (ab === 'Leaf Guard' && S.field.weather === 'Sun')) return '';
+  if (S.field.terrain === 'Misty' || s.item === 'Lum Berry' || s.item === 'Pecha Berry') return '';
+  return n > 1 ? 'tox' : 'psn';
+}
+// the status side i's Pokémon has: the one picked, else what Toxic Spikes give it
+const stOf = i => S.sides[i].status || tspikesSt(i);
 // the target of side att's move has a Substitute that the move does not get through (sound moves, Infiltrator do)
 const subOn = (att, name) => !!S.sides[1 - att].sub && !(D.mfx && D.mfx[name] && D.mfx[name].bs) && abilityOf(S.sides[att]) !== 'Infiltrator';
 // a full-HP Focus Sash holder (or Sturdy) lives through one hit that would knock it out, at 1 HP
@@ -1501,7 +1519,9 @@ function koText0(res) {
   const sv = sashSave(res);
   if (sv) return {t: t('sash', sv), c: 'k2'};
   const {chance, n} = res.ko || {};
-  const hz = hazOn(1 - res.att), sr = hz.sr || hz.sp ? t('hazTag', hz.sr, hz.sp > 0) : '';
+  // (Toxic Spikes count where the calc used the poison damage: it adds the end-of-turn damage, even to one hit)
+  const hz = hazOn(1 - res.att), ts = !!tspikesSt(1 - res.att) && /poison|toxic/i.test((res.ko && res.ko.text) || '');
+  const sr = hz.sr || hz.sp || ts ? t('hazTag', hz.sr, hz.sp > 0, ts) : '';
   if (n && n > 0) {
     if (chance >= 0.9995) return {t: t('koSure', n) + sr, c: n === 1 ? 'k1' : 'k2'};
     if (chance > 0) return {t: t('koChance', fmt(chance * 100), n) + sr, c: n === 1 ? 'k1' : 'k2'};
@@ -1541,7 +1561,7 @@ function speedOf(i) {
 }
 function slowStartOn(i) { const s = S.sides[i]; return abilityOf(s) === 'Slow Start' && s.abOn; }
 // Quick Feet: Speed x1.5 with a status condition (and paralysis does not slow it down)
-function quickFeetOn(i) { const s = S.sides[i]; return abilityOf(s) === 'Quick Feet' && !!s.status; }
+function quickFeetOn(i) { return abilityOf(S.sides[i]) === 'Quick Feet' && !!stOf(i); }
 // whether an HP-based ability works now, by the calc's rules: Blaze & co. at 1/3 HP or less; Multiscale at full HP
 // (not after Stealth Rock)
 function hpAbOn(i) {
@@ -1615,7 +1635,7 @@ function defaultState(mode) {
     sides: singles ? [newSide('Garchomp', mode), newSide('Primarina', mode)] : [newSide('Charizard', mode), newSide('Rillaboom', mode)],
     field: {weather: singles ? '' : 'Sun', terrain: singles ? '' : 'Grassy', gravity: false, trickRoom: false, spreadBoth: true, sides: [{}, {}]},
     tab: 0, dir: 0, focus: {d: 0, s: 0}, open: {d: -1, s: -1},
-    vs: true, sim: {open: false, luck: true, intim: true, plan: [[], []]},
+    board: false, sim: {open: false, luck: true, intim: true, plan: [[], []]},
   };
 }
 function validSide(s) { return s && SP[s.base] && !SP[s.base].m && s.sp && s.moves; }
@@ -1650,10 +1670,11 @@ function load() {
       s.mo = Array.isArray(s.mo) && s.mo.length === 4 ? s.mo.map(x => Math.max(0, Math.min(10, Math.floor(+x || 0)))) : [0, 0, 0, 0];
       s.sub = !!s.sub; // (December 2026: Substitute)
     }
-    // December 2026: the side-by-side board (the default), entry hazards in both formats, the battle simulation
+    // December 2026: the side-by-side board (the detailed view stays the default), entry hazards in both formats,
+    // the battle simulation
     const st = app[m];
-    st.vs = st.vs !== false;
-    for (const fs of st.field.sides) { fs.isSR = !!fs.isSR; fs.spikes = Math.max(0, Math.min(3, Math.floor(+fs.spikes || 0))); }
+    st.board = st.board === true; delete st.vs;
+    for (const fs of st.field.sides) { fs.isSR = !!fs.isSR; fs.spikes = Math.max(0, Math.min(3, Math.floor(+fs.spikes || 0))); fs.tspikes = Math.max(0, Math.min(2, Math.floor(+fs.tspikes || 0))); }
     const sm = st.sim && typeof st.sim === 'object' ? st.sim : {};
     st.sim = {open: !!sm.open, luck: sm.luck !== false, intim: sm.intim !== false,
       plan: [0, 1].map(i => (Array.isArray(sm.plan) && Array.isArray(sm.plan[i]) ? sm.plan[i].slice(0, SIM_TURNS).map(x => (typeof x === 'string' && D.moves[x] ? x : '')) : []))};
@@ -1803,7 +1824,7 @@ function renderSide(i) {
     h += `<div class="bst"><span class="bl">${sn}</span><span class="bc"><button class="step" type="button" data-act="boost" data-i="${i}" data-k="${k}" data-v="-1" aria-label="${t('stageDown', sn)}">−</button><span class="bv ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' + v : v}</span><button class="step" type="button" data-act="boost" data-i="${i}" data-k="${k}" data-v="1" aria-label="${t('stageUp', sn)}">+</button></span></div>`;
   }
   h += '</div>';
-  h += `<div class="fgroup" style="margin-top:12px"><span class="lb">${t('statusTitle')}</span><div class="chips">` + STATUSES.map(v => `<button class="chip" type="button" data-act="status" data-i="${i}" data-v="${v}" aria-pressed="${s.status === v}">${t('status')[v]}</button>`).join('') + '</div></div>';
+  h += `<div class="fgroup" style="margin-top:12px"><span class="lb">${t('statusTitle')}</span><div class="chips">` + STATUSES.map(v => `<button class="chip" type="button" data-act="status" data-i="${i}" data-v="${v}" aria-pressed="${s.status === v}">${t('status')[v]}</button>`).join('') + '</div>' + (tspikesSt(i) ? `<p class="note" style="margin:6px 0 0">${t('tspkNote', tspikesSt(i))}</p>` : '') + '</div>';
   h += `<div class="fgroup"><span class="lb">${t('hpLeft')}</span><div class="hprow"><span class="note num" id="hpabs${i}">${Math.max(1, Math.round(st.hp * s.hp / 100))}/${st.hp}</span><input type="range" min="1" max="100" step="1" value="${s.hp}" data-act="hp" data-i="${i}" aria-label="${t('hpAria')}" style="--p:${s.hp}%"><span class="num" id="hpv${i}">${s.hp}%</span></div></div>`;
   // fainted allies (Supreme Overlord, Last Respects)
   const fUse = [abil === 'Supreme Overlord' ? AB_N(abil) : '', s.moves.includes('Last Respects') ? MOVE_N('Last Respects') : ''].filter(Boolean);
@@ -1828,11 +1849,12 @@ function renderField() {
   h += `<div class="fgroup"><span class="lb">${t('rulesT')}</span><div class="chips">${isS() ? '' : `<button class="chip" type="button" data-act="spread" aria-pressed="${f.spreadBoth}">${t('spreadRule')}</button>`}<button class="chip" type="button" data-act="tr" aria-pressed="${f.trickRoom}">${t('tr')}</button><button class="chip" type="button" data-act="gravity" aria-pressed="${f.gravity}">${t('gravity')}</button>${isS() ? '' : `<button class="chip" type="button" data-act="aura" aria-pressed="${!!f.fairyAura}">${esc(t('fairyAura', AB_N('Fairy Aura'), spName('Floette-Mega')))}</button>`}</div></div>`;
   h += `<div class="fgroup"><span class="lb">${t('sideFx')}</span><div class="sidecols">`;
   for (const i of [0, 1]) {
-    const fs = f.sides[i], sp = Math.max(0, Math.min(3, fs.spikes | 0));
+    const fs = f.sides[i], sp = Math.max(0, Math.min(3, fs.spikes | 0)), tsp = Math.max(0, Math.min(2, fs.tspikes | 0));
     h += `<div class="sidecol ${i ? 'them' : 'us'}"><h4>${t('sideOf')[i]}</h4><div class="chips">` + sideFx().map(k => `<button class="chip" type="button" data-act="sidefx" data-i="${i}" data-k="${k}" aria-pressed="${!!fs[k]}">${t('fx')[k]}</button>`).join('') + '</div>' +
       // entry hazards (singles had Stealth Rock only; both formats get both since December 2026)
-      `<div class="hz"><span class="hzl">${t('hazT')}</span><div class="chips"><button class="chip" type="button" data-act="sr" data-i="${i}" aria-pressed="${!!fs.isSR}">${t('fx').isSR}</button>` +
-      `<span class="seg hzs" role="group" aria-label="${esc(t('spikes'))}"><span class="hzn">${t('spikes')}</span>${[0, 1, 2, 3].map(n => `<button type="button" data-act="spikes" data-i="${i}" data-v="${n}" aria-pressed="${sp === n}">${n}</button>`).join('')}</span></div></div></div>`;
+      `<div class="hz"><span class="hzl">${t('hazT')}</span><div class="chips"><button class="chip" type="button" data-act="sr" data-i="${i}" aria-pressed="${!!fs.isSR}">${t('fx').isSR}</button></div>` +
+      `<div class="hzr"><span class="hzn" aria-hidden="true">${t('spikes')}</span><span class="seg hzs" role="group" aria-label="${esc(t('spikes'))}">${[0, 1, 2, 3].map(n => `<button type="button" data-act="spikes" data-i="${i}" data-v="${n}" aria-pressed="${sp === n}">${n}</button>`).join('')}</span></div>` +
+      `<div class="hzr"><span class="hzn" aria-hidden="true">${t('tspikes')}</span><span class="seg hzs" role="group" aria-label="${esc(t('tspikes'))}">${[0, 1, 2].map(n => `<button type="button" data-act="tspikes" data-i="${i}" data-v="${n}" aria-pressed="${tsp === n}">${n}</button>`).join('')}</span></div></div></div>`;
   }
   h += '</div>' + `<p class="note" style="margin:8px 0 0">${t('hazNote')}</p>` + '</div></div>';
   $('panel2').innerHTML = h;
@@ -1851,6 +1873,7 @@ function fxItems() {
     const fs = f.sides[i], names = sideFx().filter(k => fs[k]).map(k => t('fx')[k]);
     if (fs.isSR) names.push(t('fx').isSR);
     if (fs.spikes) names.push(t('spikesN', fs.spikes));
+    if (fs.tspikes) names.push(t('tspikesN', fs.tspikes));
     if (S.sides[i].sub) names.push(t('subShort'));
     if (names.length) out.push({x: names.join(join), i});
   }
@@ -1906,14 +1929,14 @@ function subNote(res) {
 }
 function renderResults() {
   RES = [[0, 1, 2, 3].map(k => calcMove(0, k)), [0, 1, 2, 3].map(k => calcMove(1, k))];
-  const v0 = speedOf(0), v1 = speedOf(1), tr = S.field.trickRoom, vs = S.vs !== false;
+  const v0 = speedOf(0), v1 = speedOf(1), tr = S.field.trickRoom, vs = S.board === true;
   let who = t('tie');
   if (v0 !== v1) who = t('first', (v0 > v1) !== tr ? t('us') : t('them'));
   const n0 = spName(formOf(S.sides[0])), n1 = spName(formOf(S.sides[1]));
-  // phones: board | you → them | them → you; wide screens (both directions side by side anyway): board | details
+  // phones: you → them | them → you | board; wide screens (both directions side by side anyway): details | board
   const seg = (v, label, on, cls) => `<button type="button"${cls ? ` class="${cls}"` : ''} data-act="rview" data-v="${v}" aria-pressed="${on}">${label}</button>`;
-  let h = `<div class="rhead"><h2>${t('results')}</h2><div class="seg rseg" role="group" aria-label="${t('vsAria')}">` + seg('vs', t('vsView'), vs) +
-    seg('d0', t('dirUs'), !vs && S.dir === 0, 'mo') + seg('d1', t('dirThem'), !vs && S.dir === 1, 'mo') + seg('det', t('detView'), !vs, 'dk') + '</div></div>';
+  let h = `<div class="rhead"><h2>${t('results')}</h2><div class="seg rseg" role="group" aria-label="${t('vsAria')}">` +
+    seg('d0', t('dirUs'), !vs && S.dir === 0, 'mo') + seg('d1', t('dirThem'), !vs && S.dir === 1, 'mo') + seg('det', t('detView'), !vs, 'dk') + seg('vs', t('vsView'), vs) + '</div></div>';
   h += `<div class="speed">${t('speed')} <span class="sv" tabindex="0" data-tip="${esc(myTip(0))}">${esc(n0)} <b>${v0}</b></span><span class="sv" tabindex="0" data-tip="${esc(myTip(1))}">${esc(n1)} <b>${v1}</b></span>${tr ? `<span class="tc" style="--tc:#704170">${t('tr')}</span>` : ''}<span class="who">${who}</span><button class="spdlink" type="button" data-act="gospeed" data-i="0">${t('spdLink')} ›</button></div>`;
   h += fxLine();
   const cat = t('cat');
@@ -2022,7 +2045,25 @@ function setSP(i, k, v) {
 
 // ---------- bottom sheet ----------
 let sheet = null;
+// the Back button (and the swipe back) closes an open list: opening one adds a history entry; closing it any other way
+// takes that entry back, a moment later (a list that opens right away, as some picks do, keeps it). The feedback
+// window does the same: a Back that is its own is left to it
+let sheetPushed = false, sheetBackPending = false, sheetHistT = 0, sheetRet = null;
+function sheetBack() {
+  if (sheet || !sheetPushed) return;
+  sheetPushed = false; sheetBackPending = true;
+  const done = () => { sheetBackPending = false; window.removeEventListener('popstate', done); };
+  window.addEventListener('popstate', done); setTimeout(done, 1500);
+  history.back();
+}
+window.addEventListener('popstate', () => {
+  if (sheetBackPending || (window.JimiFeedback && JimiFeedback.ownsBack && JimiFeedback.ownsBack())) return;
+  if (sheet) closeSheet(true); else sheetPushed = false;
+});
 function openSheet(cfg) {
+  clearTimeout(sheetHistT);
+  if (!$('sheet').contains(document.activeElement)) sheetRet = document.activeElement;
+  if (!sheetPushed) { try { history.pushState(Object.assign({}, history.state, {csheet: 1}), ''); sheetPushed = true; } catch (e) { /* no history: fine */ } }
   sheet = cfg;
   $('sheetTitle').textContent = cfg.title;
   const inp = $('sheetSearch');
@@ -2035,10 +2076,14 @@ function openSheet(cfg) {
   $('sheetBody').scrollTop = 0;
   if (cfg.search && window.matchMedia('(min-width:700px)').matches) setTimeout(() => inp.focus(), 60);
 }
-function closeSheet() {
+function closeSheet(fromPop) {
   sheet = null;
   $('scrim').classList.remove('on'); $('sheet').classList.remove('on');
   setTimeout(() => { if (!sheet) { $('scrim').hidden = true; $('sheet').hidden = true; } }, 230);
+  // a keyboard user gets their place back
+  if ($('sheet').contains(document.activeElement) && sheetRet && document.contains(sheetRet)) sheetRet.focus({preventScroll: true});
+  if (fromPop === true) sheetPushed = false;
+  else if (sheetPushed) { clearTimeout(sheetHistT); sheetHistT = setTimeout(sheetBack, 0); }
 }
 function drawSheet() { if (sheet) $('sheetBody').innerHTML = sheet.render(normQ($('sheetSearch').value)); }
 // every name is searchable in all three languages (plus pinyin), whatever the display language
@@ -3199,6 +3244,7 @@ function simBattle(R) {
   const B = {R, p, t: 0, ev: [{}, {}], dealt: [0, 0], act: [null, null], mv: ['', '']};
   // coming in: entry hazards, then Intimidate
   for (const P of p) if (P.haz) { const before = P.hp; P.hp = Math.max(0, P.hp - P.haz); simAfterLoss(B, P, before); }
+  for (const P of p) if (P.tsp && P.hp > 0) simSetStatus(B, null, P, P.tsp);
   if (R.intim && p[0].hp > 0 && p[1].hp > 0) for (const P of p) if (P.ab === 'Intimidate') simIntim(B, P, p[1 - P.i]);
   let end = 0, idle = 0;
   for (let t = 1; t <= SIM_MAX && p[0].hp > 0 && p[1].hp > 0; t++) {
@@ -3241,12 +3287,12 @@ function simBattle(R) {
 }
 function simSetup() {
   const F = JSON.parse(JSON.stringify(S.field));
-  for (const fs of F.sides) { fs.isSR = false; fs.spikes = 0; }
+  for (const fs of F.sides) { fs.isSR = false; fs.spikes = 0; fs.tspikes = 0; }
   const tpl = [0, 1].map(i => {
     const s = S.sides[i], mx = statsOf(s).hp, ab = abilityOf(s);
     return {i, base: JSON.parse(JSON.stringify(s)), mx, ab, types: typesOf(s).slice(), moves: s.moves.slice(), hp: Math.max(1, Math.round(mx * s.hp / 100)),
       b: {atk: s.boosts.atk, def: s.boosts.def, spa: s.boosts.spa, spd: s.boosts.spd, spe: s.boosts.spe}, status: s.status || '', item: s.item || '', abOn: !!s.abOn,
-      sub: s.sub ? Math.floor(mx / 4) : 0, gl: !!s.glaive, disg: ab === 'Disguise', haz: hazDmg(i)};
+      sub: s.sub ? Math.floor(mx / 4) : 0, gl: !!s.glaive, disg: ab === 'Disguise', haz: hazDmg(i), tsp: tspikesSt(i)};
   });
   const plan = [0, 1].map(i => (S.sim.plan[i] || []).map(n => (n ? S.sides[i].moves.indexOf(n) : -1)));
   return {F, tpl, plan, luck: !!S.sim.luck, intim: !!S.sim.intim, rnd: simRng(20261209), C: new Map(), out: [0, 0, 0, 0], left: [0, 0], endT: [{}, {}], turns: [], n: 0};
@@ -3322,6 +3368,7 @@ function renderSim() {
   for (const i of [0, 1]) {
     const P = R.tpl[i], nm = i ? n1 : n0;
     if (P.haz) st.push(`${esc(nm)} ${t('simHaz', fmt(P.haz / P.mx * 100))}`);
+    if (P.tsp) st.push(`${esc(nm)} ${t('simTspk', P.tsp)}`);
     if (R.intim && P.ab === 'Intimidate') st.push(`${esc(nm)} ${esc(AB_N('Intimidate'))}`);
   }
   if (st.length) h += `<p class="simsum"><b>${t('simStart')}</b> ${st.join(' · ')}</p>`;
@@ -4132,14 +4179,20 @@ document.addEventListener('click', e => {
   // touching anything on the Speed row opens the nearby speed tiers below it
   const sr = e.target.closest('[data-spdrow]');
   if (sr && !NEAR[+sr.dataset.spdrow].open) { NEAR[+sr.dataset.spdrow].open = true; renderNear(+sr.dataset.spdrow); }
-  const el = e.target.closest('[data-act],[data-tab]');
+  // (<body data-tab> is for the CSS, not a button: a tap on blank space, the list's ✕ or its scrim must not count)
+  const el = e.target.closest('[data-act],[data-tab]:not(body)');
   if (!el) return;
   if (el.dataset.tab !== undefined && !el.dataset.act) {
     const tab = +el.dataset.tab;
     // a corner's name opens the Pokémon list: at once on wide screens (every panel shows there), else on the second tap
     if (tab < 2 && (window.matchMedia('(min-width:1000px)').matches || S.tab === tab)) { speciesSheet(tab); return; }
     S.tab = tab; renderTabs(); save();
-    if (window.matchMedia('(max-width:999px)').matches) window.scrollTo({top: Math.min(window.scrollY, $('results').offsetTop + $('results').offsetHeight - 120), behavior: 'smooth'});
+    // phones: bring the panel just picked into view when its top is off screen or far down (the battle simulation's
+    // card sits between the results and the panels; the picked move's numbers stay in the bar on top)
+    if (window.matchMedia('(max-width:999px)').matches) {
+      const top = $('panel' + tab).getBoundingClientRect().top, bar = document.querySelector('.matchbar').offsetHeight;
+      if (top < bar || top > window.innerHeight * 0.62) scrollBelowBar($('panel' + tab), true);
+    }
     return;
   }
   const i = +el.dataset.i, k = el.dataset.k, v = el.dataset.v;
@@ -4207,12 +4260,12 @@ document.addEventListener('click', e => {
     case 'crit': { const d = +el.dataset.d; S.sides[d].crit[+k] = !S.sides[d].crit[+k]; renderResults(); save(); break; }
     // December 2026: the board, the field line, Helping Hand and Substitute next to the damage, entry hazards, the simulation
     case 'rview':
-      if (v === 'vs') S.vs = true;
-      else { S.vs = false; if (v !== 'det') { S.dir = +v.slice(1); S.focus = {d: S.dir, s: S.focus.s}; } }
+      if (v === 'vs') S.board = true;
+      else { S.board = false; if (v !== 'det') { S.dir = +v.slice(1); S.focus = {d: S.dir, s: S.focus.s}; } }
       renderTabs(); renderResults(); save(); break;
     case 'vcell': {
       const d = +el.dataset.d, kk = +k;
-      S.vs = false; S.dir = d; S.open = {d, s: kk}; S.focus = {d, s: kk};
+      S.board = false; S.dir = d; S.open = {d, s: kk}; S.focus = {d, s: kk};
       renderTabs(); renderResults(); save();
       const row = document.querySelector(`.mrow[data-d="${d}"][data-k="${kk}"]`);
       if (row) scrollBelowBar(row);
@@ -4227,6 +4280,7 @@ document.addEventListener('click', e => {
     case 'subfoe': { const d = 1 - +el.dataset.d; S.sides[d].sub = !S.sides[d].sub; renderSide(d); renderResults(); save(); break; }
     case 'sr': S.field.sides[i].isSR = !S.field.sides[i].isSR; renderField(); renderResults(); save(); break;
     case 'spikes': S.field.sides[i].spikes = +v; renderField(); renderResults(); save(); break;
+    case 'tspikes': S.field.sides[i].tspikes = +v; renderField(); renderSide(i); renderResults(); save(); break;
     case 'simtoggle': S.sim.open = !S.sim.open; renderSim(); save(); if (!S.sim.open) scrollBelowBar($('simCard')); break;
     case 'simluck': S.sim.luck = !S.sim.luck; renderSim(); save(); break;
     case 'simint': S.sim.intim = !S.sim.intim; renderSim(); save(); break;
