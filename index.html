@@ -826,15 +826,15 @@ const T = {
     simIntro: '让两只按现在的设定一对一打到有一方倒下：谁先动、每回合打掉多少、几回合分出胜负、双方各自赢的概率。',
     simLuck: '算上命中率、畏缩和追加效果', simIntim: a => `开场发动${a}`, simReset: '出招全部改回自动',
     simWin: i => `${i ? '对手' : '我方'}赢`, simDraw: '同归于尽', simOpenEnd: n => `${n} 回合内没分出胜负`,
-    simLikely: (n, i, p) => `最可能：第 ${n} 回合${i ? '对手' : '我方'}倒下（${p}）`, simLeft: (i, p) => `${i ? '对手' : '我方'}赢的时候平均剩 ${p} HP`,
+    simLikely: (n, i, p) => `最可能：${+n ? `第 ${n} 回合` : '入场时'}${i ? '对手' : '我方'}倒下（${p}）`, simLeft: (i, p) => `${i ? '对手' : '我方'}赢的时候平均剩 ${p} HP`,
     simTurn: n => `第 ${n} 回合`, simAlive: p => `还在打的 ${p}`, simStart: '开场', simAuto: '自动', simAutoIs: m => `自动 · ${m}`,
     simPlanAria: (w, n) => `${w}第 ${n} 回合的招式`, simFirst: '先动', simHaz: p => `入场伤害 −${p}%`, simTspk: k => `毒菱 → ${k === 'tox' ? '剧毒' : '中毒'}`,
     simHp: (lo, hi) => (lo === hi ? `剩 ${lo}%` : `剩 ${lo}–${hi}%`), simKo: p => `这回合倒下 ${p}`, simDealt: (lo, hi) => (lo === hi ? `打掉 ${lo}%` : `打掉 ${lo}–${hi}%`),
     simEv: {miss: '没打中', blocked: '被守住', immune: '没有效果', fail: '失败', flinch: '畏缩，没能行动', slp: '睡着，没能行动', frz: '冻住，没能行动', para: '麻痹，没能行动',
       rech: '要休息一回合', charge: '蓄力', prot: '守住成功', subMade: '做出替身', heal: '回复', boost: '能力提升', noeff: '效果没有模拟', subHit: '打在替身上', subBroke: '打破替身',
-      knock: '打掉道具', locked: '被讲究道具锁定', drop: '降低对方能力', endure: '摆好挺住的架势'},
+      knock: '打掉道具', locked: '被讲究道具锁定', drop: '降低对方能力', endure: '摆好挺住的架势', thru: '穿过守住（伤害只有 1/4）'},
     simHold: n => `对方靠${n}撑住`, simDisg: n => `打破${n}`, simWp: n => `对方的${n}发动`, simBounce: n => `被${n}反弹`, simGave: s => `对方${s}`,
-    simNotes: '按回合模拟一万场：伤害随机数、先后手（优先度、速度、戏法空间）、命中、畏缩、追加效果、能力变化、守住、替身、击掌奇袭、突袭、异常状态、常见道具和特性、开场的隐形岩、撒菱和毒菱，以及回合结束时天气、场地和异常状态的伤害。没有模拟：会心一击、混乱、交换、挑衅之类的招式，以及用招式布置的天气、场地、墙和顺风。这里已经开着的天气、场地、戏法空间、墙、顺风和帮助按每回合都有效算。选「自动」时每回合用最接近打倒对方的招式（有击掌奇袭会在第 1 回合先用）。',
+    simNotes: '按回合模拟一万场：伤害随机数、先后手（优先度、速度、戏法空间）、命中、畏缩、追加效果、能力变化、守住、替身、击掌奇袭、突袭、异常状态、常见道具和特性、开场的隐形岩、撒菱和毒菱，以及回合结束时天气、场地和异常状态的伤害。没有模拟：会心一击、混乱、交换、挑衅之类的招式，以及用招式布置的天气、场地、墙和顺风。这里已经开着的天气、场地、戏法空间、墙、顺风和帮助按每回合都有效算。超级进化在第 1 回合开始时才发生，所以入场伤害、毒菱和威吓按进化前的样子算；火焰宝珠和剧毒宝珠在第 1 回合结束时才生效。选「自动」时每回合用最接近打倒对方的招式（有击掌奇袭会在第 1 回合先用）。',
     simNone: '两边都没有能用的招式。',
   },
   ja: {
@@ -1005,15 +1005,15 @@ const T = {
     simIntro: '今の設定で 2 匹を 1 対 1 で戦わせ、どちらかが倒れるまでターンごとに計算します。先手、各ターンのダメージ、何ターンで決着するか、それぞれの勝率がわかります。',
     simLuck: '命中率・ひるみ・追加効果を含める', simIntim: a => `登場時の${a}`, simReset: 'わざをすべておまかせに戻す',
     simWin: i => `${i ? '相手' : '自分'}の勝ち`, simDraw: '相打ち', simOpenEnd: n => `${n} ターンで決着せず`,
-    simLikely: (n, i, p) => `一番多いのは ${n} ターン目に${i ? '相手' : '自分'}が倒れる（${p}）`, simLeft: (i, p) => `${i ? '相手' : '自分'}が勝つときの残り HP は平均 ${p}`,
+    simLikely: (n, i, p) => `一番多いのは${+n ? ` ${n} ターン目に` : '登場時に'}${i ? '相手' : '自分'}が倒れる（${p}）`, simLeft: (i, p) => `${i ? '相手' : '自分'}が勝つときの残り HP は平均 ${p}`,
     simTurn: n => `${n} ターン目`, simAlive: p => `続いている対戦 ${p}`, simStart: '登場時', simAuto: 'おまかせ', simAutoIs: m => `おまかせ · ${m}`,
     simPlanAria: (w, n) => `${w}の ${n} ターン目のわざ`, simFirst: '先手', simHaz: p => `設置技 −${p}%`, simTspk: k => `どくびし → ${k === 'tox' ? 'もうどく' : 'どく'}`,
     simHp: (lo, hi) => (lo === hi ? `残り ${lo}%` : `残り ${lo}–${hi}%`), simKo: p => `このターンに倒れる ${p}`, simDealt: (lo, hi) => (lo === hi ? `与ダメージ ${lo}%` : `与ダメージ ${lo}–${hi}%`),
     simEv: {miss: '外れ', blocked: '守られた', immune: '効果なし', fail: '失敗', flinch: 'ひるんで動けない', slp: '眠っていて動けない', frz: '凍って動けない', para: 'しびれて動けない',
       rech: '反動で動けない', charge: 'ため', prot: 'まもる成功', subMade: 'みがわりを出した', heal: '回復', boost: '能力アップ', noeff: '効果は未対応', subHit: 'みがわりに当たった', subBroke: 'みがわりを壊した',
-      knock: '道具をはたき落とした', locked: 'こだわりで固定', drop: '相手の能力を下げた', endure: 'こらえる体勢'},
+      knock: '道具をはたき落とした', locked: 'こだわりで固定', drop: '相手の能力を下げた', endure: 'こらえる体勢', thru: 'まもるを貫通（ダメージ 1/4）'},
     simHold: n => `相手が${n}で耐えた`, simDisg: n => `${n}を剥がした`, simWp: n => `相手の${n}発動`, simBounce: n => `${n}で跳ね返された`, simGave: s => `相手が${s}`,
-    simNotes: 'ターンごとに 1 万回シミュレーションします：ダメージ乱数、行動順（優先度・素早さ・トリックルーム）、命中、ひるみ、追加効果、能力変化、まもる、みがわり、ねこだまし、ふいうち、状態異常、主な道具と特性、登場時のステルスロック・まきびし・どくびし、ターン終了時の天気・フィールド・状態異常のダメージ。未対応：急所、こんらん、交代、ちょうはつなどの技、技で出す天気・フィールド・壁・おいかぜ。ここでオンにした天気・フィールド・トリックルーム・壁・おいかぜ・てだすけは毎ターン続く扱いです。「おまかせ」は毎ターン相手を倒すのに一番近いわざを使います（ねこだましがあれば 1 ターン目に使用）。',
+    simNotes: 'ターンごとに 1 万回シミュレーションします：ダメージ乱数、行動順（優先度・素早さ・トリックルーム）、命中、ひるみ、追加効果、能力変化、まもる、みがわり、ねこだまし、ふいうち、状態異常、主な道具と特性、登場時のステルスロック・まきびし・どくびし、ターン終了時の天気・フィールド・状態異常のダメージ。未対応：急所、こんらん、交代、ちょうはつなどの技、技で出す天気・フィールド・壁・おいかぜ。ここでオンにした天気・フィールド・トリックルーム・壁・おいかぜ・てだすけは毎ターン続く扱いです。メガシンカは 1 ターン目のはじめなので、登場時の設置技・どくびし・いかくはメガシンカ前の姿で計算します。かえんだま・どくどくだまは 1 ターン目の終わりに発動します。「おまかせ」は毎ターン相手を倒すのに一番近いわざを使います（ねこだましがあれば 1 ターン目に使用）。',
     simNone: 'どちらも使えるわざがありません。',
   },
   en: {
@@ -1186,15 +1186,15 @@ const T = {
     simIntro: "Lets the two fight one on one with the current settings until one faints: who moves first, the damage each turn, how many turns it takes and each side's chance to win.",
     simLuck: 'Include accuracy, flinches and added effects', simIntim: a => `${a} on entry`, simReset: 'Set every move back to auto',
     simWin: i => (i ? 'Opponent wins' : 'You win'), simDraw: 'Both faint', simOpenEnd: n => `Not over after ${n} turns`,
-    simLikely: (n, i, p) => `Most likely: ${i ? "the opponent's Pokémon" : 'yours'} faints on turn ${n} (${p})`, simLeft: (i, p) => `When ${i ? 'the opponent wins' : 'you win'}, ${p} HP is left on average`,
+    simLikely: (n, i, p) => `Most likely: ${i ? "the opponent's Pokémon" : 'yours'} faints ${+n ? `on turn ${n}` : 'on entry'} (${p})`, simLeft: (i, p) => `When ${i ? 'the opponent wins' : 'you win'}, ${p} HP is left on average`,
     simTurn: n => `Turn ${n}`, simAlive: p => `${p} of battles still going`, simStart: 'On entry', simAuto: 'Auto', simAutoIs: m => `Auto · ${m}`,
     simPlanAria: (w, n) => `${w}: move on turn ${n}`, simFirst: 'First', simHaz: p => `Hazards −${p}%`, simTspk: k => `Toxic Spikes → ${k === 'tox' ? 'badly poisoned' : 'poisoned'}`,
     simHp: (lo, hi) => (lo === hi ? `${lo}% left` : `${lo}–${hi}% left`), simKo: p => `Faints this turn ${p}`, simDealt: (lo, hi) => (lo === hi ? `Dealt ${lo}%` : `Dealt ${lo}–${hi}%`),
     simEv: {miss: 'Missed', blocked: 'Blocked', immune: 'No effect', fail: 'Failed', flinch: 'Flinched', slp: 'Asleep', frz: 'Frozen', para: 'Fully paralyzed',
       rech: 'Recharging', charge: 'Charging', prot: 'Protected', subMade: 'Made a Substitute', heal: 'Healed', boost: 'Raised its stats', noeff: 'Effect not simulated', subHit: 'Hit the Substitute', subBroke: 'Broke the Substitute',
-      knock: 'Knocked off the item', locked: 'Locked in by its Choice item', drop: "Lowered the target's stats", endure: 'Braced itself'},
+      knock: 'Knocked off the item', locked: 'Locked in by its Choice item', drop: "Lowered the target's stats", endure: 'Braced itself', thru: 'Through Protect (1/4 damage)'},
     simHold: n => `Target held on with ${n}`, simDisg: n => `Broke ${n}`, simWp: n => `Target's ${n} activated`, simBounce: n => `Bounced back by ${n}`, simGave: s => `Inflicted ${s.toLowerCase()}`,
-    simNotes: 'Simulated turn by turn, 10,000 times: damage rolls, move order (priority, Speed, Trick Room), accuracy, flinches, added effects, stat changes, Protect, Substitute, Fake Out, Sucker Punch, status conditions, common items and abilities, Stealth Rock, Spikes and Toxic Spikes on entry, and end-of-turn weather, terrain and status damage. Not simulated: critical hits, confusion, switching, moves like Taunt, and weather, terrain, screens or Tailwind set up by moves. Weather, terrain, Trick Room, screens, Tailwind and Helping Hand switched on here count for every turn. "Auto" picks the move that comes closest to a KO each turn (Fake Out first on turn 1 if it has it).',
+    simNotes: 'Simulated turn by turn, 10,000 times: damage rolls, move order (priority, Speed, Trick Room), accuracy, flinches, added effects, stat changes, Protect, Substitute, Fake Out, Sucker Punch, status conditions, common items and abilities, Stealth Rock, Spikes and Toxic Spikes on entry, and end-of-turn weather, terrain and status damage. Not simulated: critical hits, confusion, switching, moves like Taunt, and weather, terrain, screens or Tailwind set up by moves. Weather, terrain, Trick Room, screens, Tailwind and Helping Hand switched on here count for every turn. A Mega comes in as its old form and Mega Evolves at the start of turn 1, so entry hazards, Toxic Spikes and Intimidate go by the old form; Flame Orb and Toxic Orb kick in at the end of turn 1. "Auto" picks the move that comes closest to a KO each turn (Fake Out first on turn 1 if it has it).',
     simNone: 'Neither side has a move it can use.',
   },
 };
@@ -1230,7 +1230,7 @@ const REG = 'M-D';
 const USAGE_REG = {doubles: D.meta.usageReg || REG, singles: D.meta.usageRegS || 'M-C'};
 // held items that give their holder a status at the end of its first turn
 const ORB_STATUS = {'Toxic Orb': 'tox', 'Flame Orb': 'brn'};
-const AUTO_EXCLUDE = new Set(['Hyper Beam', 'Giga Impact', 'Explosion', 'Self-Destruct', 'Final Gambit', 'Dream Eater', 'Focus Punch', 'Sky Attack', 'Solar Beam', 'Solar Blade', 'Meteor Beam', 'Skull Bash', 'Razor Wind', 'Future Sight', 'Belch', 'Steel Beam', 'Mind Blown', 'Last Resort', 'Fling', 'Natural Gift', 'Spit Up', 'Synchronoise', 'Burn Up', 'Doom Desire', 'Shell Trap', 'Beak Blast', 'Hyper Drill']);
+const AUTO_EXCLUDE = new Set(['Hyper Beam', 'Giga Impact', 'Explosion', 'Self-Destruct', 'Final Gambit', 'Dream Eater', 'Focus Punch', 'Sky Attack', 'Solar Beam', 'Solar Blade', 'Meteor Beam', 'Skull Bash', 'Razor Wind', 'Future Sight', 'Steel Beam', 'Mind Blown', 'Last Resort', 'Fling', 'Natural Gift', 'Spit Up', 'Synchronoise', 'Burn Up', 'Doom Desire', 'Shell Trap', 'Beak Blast', 'Hyper Drill']);
 
 // ---------- names in the current language ----------
 const SP = Object.fromEntries(D.species.map(s => [s.n, s]));
@@ -1497,8 +1497,9 @@ function tspikesSt(i) {
 }
 // the status side i's Pokémon has: the one picked, else what Toxic Spikes give it
 const stOf = i => S.sides[i].status || tspikesSt(i);
-// the target of side att's move has a Substitute that the move does not get through (sound moves, Infiltrator do)
-const subOn = (att, name) => !!S.sides[1 - att].sub && !(D.mfx && D.mfx[name] && D.mfx[name].bs) && abilityOf(S.sides[att]) !== 'Infiltrator';
+// the target of side att's move has a Substitute that the move does not get through (sound moves, Infiltrator and, in
+// Champions, Stalwart do)
+const subOn = (att, name) => !!S.sides[1 - att].sub && !(D.mfx && D.mfx[name] && D.mfx[name].bs) && !['Infiltrator', 'Stalwart'].includes(abilityOf(S.sides[att]));
 // a full-HP Focus Sash holder (or Sturdy) lives through one hit that would knock it out, at 1 HP
 function sashSave(res) {
   if (!res || !res.r || res.status || res.error || !res.ko || res.ko.n !== 1 || res.cur !== res.maxHP) return '';
@@ -2716,7 +2717,7 @@ const toggleIn = (arr, k) => { const j = arr.indexOf(k); if (j >= 0) { if (arr.l
 const SIM_TURNS = 10, SIM_MAX = 30, SIM_N = 10000;
 const SIM = {sig: '', res: null, job: null, prog: 0, err: ''};
 // attacks whose effect the simulation does not follow (they do nothing in it)
-const SIM_NOEFF = new Set(['Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Future Sight', 'Doom Desire', 'Belch', 'Last Resort', 'Spit Up', 'Natural Gift', 'Fling', 'Shell Trap', 'Beak Blast', 'Sleep Talk', 'Snore']);
+const SIM_NOEFF = new Set(['Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Future Sight', 'Doom Desire', 'Last Resort', 'Spit Up', 'Natural Gift', 'Fling', 'Shell Trap', 'Beak Blast', 'Sleep Talk', 'Snore']);
 // status moves it does follow, besides the ones the move table describes
 const SIM_STATUS = new Set(['Moonlight', 'Synthesis', 'Morning Sun', 'Rest', 'Wish', 'Pain Split', 'Belly Drum', 'Haze', 'Curse', 'Leech Seed']);
 // damage that does not come from the damage formula
@@ -2733,6 +2734,12 @@ const SIM_ONHIT = {Stamina: ['', {def: 1}], Justified: [['Dark'], {atk: 1}], Rat
 const SIM_CONTACT_ST = {Static: 'par', 'Flame Body': 'brn', 'Poison Point': 'psn'};
 // what a Protect-like move does to a Pokémon that makes contact with it (those marked 0 let status moves through)
 const SIM_PROT = {protect: [1], detect: [1], spikyshield: [1, 'hurt'], kingsshield: [0, {atk: -1}], banefulbunker: [1, 'psn'], obstruct: [0, {def: -2}], silktrap: [0, {spe: -1}], burningbulwark: [1, 'brn'], maxguard: [1]};
+// berries that halve one super-effective hit of their type (Chilan: any Normal-type hit), then are eaten
+const SIM_RESIST = {'Occa Berry': 'Fire', 'Passho Berry': 'Water', 'Wacan Berry': 'Electric', 'Rindo Berry': 'Grass', 'Yache Berry': 'Ice', 'Chople Berry': 'Fighting', 'Kebia Berry': 'Poison', 'Shuca Berry': 'Ground', 'Coba Berry': 'Flying', 'Payapa Berry': 'Psychic', 'Tanga Berry': 'Bug', 'Charti Berry': 'Rock', 'Kasib Berry': 'Ghost', 'Haban Berry': 'Dragon', 'Colbur Berry': 'Dark', 'Babiri Berry': 'Steel', 'Roseli Berry': 'Fairy', 'Chilan Berry': 'Normal'};
+// terrain seeds: used up on entry in their terrain, for +1 Defense or Sp. Def (Unburden then doubles Speed)
+const SIM_SEED = {'Electric Seed': ['Electric', {def: 1}], 'Grassy Seed': ['Grassy', {def: 1}], 'Psychic Seed': ['Psychic', {spd: 1}], 'Misty Seed': ['Misty', {spd: 1}]};
+// abilities that stop priority moves aimed at their holder
+const SIM_PRI_AB = new Set(['Armor Tail', 'Queenly Majesty', 'Dazzling']);
 
 function simRng(seed) {
   let a = seed >>> 0;
@@ -2740,11 +2747,16 @@ function simRng(seed) {
 }
 const simChance = (R, pct) => pct >= 100 || (R.luck && R.rnd() * 100 < pct);
 const simFx = n => (D.mfx && D.mfx[n]) || {};
-const simBypass = (A, n) => !!simFx(n).bs || A.ab === 'Infiltrator';
+// sound moves and Infiltrator get past a substitute, and in Champions so does Stalwart
+const simBypass = (A, n) => !!simFx(n).bs || A.ab === 'Infiltrator' || A.ab === 'Stalwart';
 const simGround = (B, P) => !!B.R.F.gravity || P.item === 'Iron Ball' || (!P.types.includes('Flying') && P.ab !== 'Levitate' && P.ab !== 'Eelevate' && P.item !== 'Air Balloon');
 const simUnnerved = (B, P) => ['Unnerve', 'As One (Glastrier)', 'As One (Spectrier)'].includes(B.p[1 - P.i].ab);
 const simStone = P => !!(P.item && SP[P.base.base] && (SP[P.base.base].x || []).some(([st]) => st === P.item));
-const simNoCharge = (B, n) => (['Solar Beam', 'Solar Blade'].includes(n) && B.R.F.weather === 'Sun') || (n === 'Electro Shot' && B.R.F.weather === 'Rain');
+// the weather P's own moves go by: Mega Sol (Mega Meganium) makes it sun for them
+const simWx = (B, P) => (P.ab === 'Mega Sol' ? 'Sun' : B.R.F.weather);
+const simNoCharge = (B, P, n) => (['Solar Beam', 'Solar Blade'].includes(n) && simWx(B, P) === 'Sun') || (n === 'Electro Shot' && simWx(B, P) === 'Rain');
+// a priority move at T fails: Psychic Terrain (T on the ground), Armor Tail, Queenly Majesty, Dazzling
+const simPriBlock = (B, A, T, pri) => pri > 0 && ((B.R.F.terrain === 'Psychic' && simGround(B, T)) || (SIM_PRI_AB.has(T.ab) && !SIM_BREAK.has(A.ab)));
 
 // the page's side as it stands in the battle, for the calc
 function simSide(P, slot, x2) {
@@ -2812,8 +2824,9 @@ function simAcc(B, A, T, n, md) {
   if (T.semi) return 0;
   if (a === 0) return 1;
   let acc = a || 100;
-  if (n === 'Thunder' || n === 'Hurricane') { if (F.weather === 'Rain') return 1; if (F.weather === 'Sun') acc = 50; }
-  if (n === 'Blizzard' && F.weather === 'Snow') return 1;
+  const w = simWx(B, A);
+  if (n === 'Thunder' || n === 'Hurricane') { if (w === 'Rain') return 1; if (w === 'Sun') acc = 50; }
+  if (n === 'Blizzard' && w === 'Snow') return 1;
   if (n === 'Toxic' && A.types.includes('Poison')) return 1;
   let m = 1;
   if (F.gravity) m *= 5 / 3;
@@ -2821,6 +2834,7 @@ function simAcc(B, A, T, n, md) {
   if (A.ab === 'Hustle' && md.category === 'Physical') m *= 0.8;
   if (A.ab === 'Victory Star') m *= 1.1;
   if (A.item === 'Wide Lens') m *= 1.1;
+  if (A.item === 'Zoom Lens' && T.moved) m *= 1.2;
   const tab = SIM_BREAK.has(A.ab) ? '' : T.ab;
   if (T.item === 'Bright Powder') m *= 0.9;
   if ((tab === 'Sand Veil' && F.weather === 'Sand') || (tab === 'Snow Cloak' && F.weather === 'Snow')) m *= 0.8;
@@ -2846,10 +2860,11 @@ function simHurt(B, P, n, pay) {
   simAfterLoss(B, P, before);
 }
 // at half HP or less: berries, Berserk, Anger Shell
-function simAfterLoss(B, P, before) {
+function simAfterLoss(B, P, before, hit) {
   if (P.hp <= 0) return;
   const half = P.mx / 2;
-  if (before > half && P.hp <= half) {
+  // Berserk and Anger Shell: only a hit from a move sets them off
+  if (hit && before > half && P.hp <= half) {
     if (P.ab === 'Berserk') simBoost(B, P, {spa: 1}, P);
     if (P.ab === 'Anger Shell') simBoost(B, P, {atk: 1, spa: 1, spe: 1, def: -1, spd: -1}, P);
   }
@@ -2905,17 +2920,24 @@ function simCanStatus(B, A, T, st) {
 function simSetStatus(B, A, T, st) {
   if (!simCanStatus(B, A, T, st)) return false;
   T.status = st;
-  if (st === 'slp') T.slp = 2 + Math.floor(B.R.rnd() * 3); // asleep for 1 to 3 of its turns
+  // Champions: asleep for 1 of its turns (one time in three) or 2; frozen for 2 at most (1 in 4 to thaw each turn)
+  if (st === 'slp') T.slp = B.R.rnd() < 1 / 3 ? 2 : 3;
+  if (st === 'frz') T.frz = 3;
   if (st === 'tox') T.tox = 0;
   const cure = SIM_BERRY[T.item];
   if (cure && cure.includes(st) && !simUnnerved(B, T)) { T.status = ''; simLoseItem(B, T); return false; }
   return true;
 }
+// Intimidate; an Adrenaline Orb answers it even when an ability stops the drop (not with Attack already as low as it goes)
 function simIntim(B, P, O) {
-  if (O.hp <= 0 || O.sub || ['Inner Focus', 'Oblivious', 'Own Tempo', 'Scrappy'].includes(O.ab)) return;
-  if (O.ab === 'Guard Dog') { simBoost(B, O, {atk: 1}, O); return; }
-  simBoost(B, O, {atk: -1}, P);
-  if (O.ab === 'Rattled') simBoost(B, O, {spe: 1}, O);
+  if (O.hp <= 0 || O.sub) return;
+  const floor = O.ab === 'Contrary' ? O.b.atk >= 6 : O.b.atk <= -6;
+  if (O.ab === 'Guard Dog') simBoost(B, O, {atk: 1}, O);
+  else if (!['Inner Focus', 'Oblivious', 'Own Tempo', 'Scrappy'].includes(O.ab)) {
+    simBoost(B, O, {atk: -1}, P);
+    if (O.ab === 'Rattled') simBoost(B, O, {spe: 1}, O);
+  }
+  if (O.item === 'Adrenaline Orb' && !floor && O.b.spe < 6) { simLoseItem(B, O); simBoost(B, O, {spe: 1}, O); }
 }
 
 // ----- choosing and ordering the moves -----
@@ -2932,7 +2954,9 @@ function simAuto(B, i) {
     if (!md) continue;
     const fx = simFx(n);
     if (md.category === 'Status') { if (firstSt < 0) firstSt = k; continue; }
-    if (SIM_NOEFF.has(n) || (fx.fo && A.out > 1)) continue;
+    // left out: Fake Out after the first turn (and with a Choice item or Gorilla Tactics, which would keep it locked
+    // into Fake Out), a priority move the target's ability or Psychic Terrain stops, Upper Hand (it answers a priority attack)
+    if (SIM_NOEFF.has(n) || (fx.fo && (A.out > 1 || SIM_CHOICE.has(A.item) || A.ab === 'Gorilla Tactics')) || n === 'Upper Hand' || simPriBlock(B, A, T, simPri(B, A, k))) continue;
     const c = simCalc(B, i, k, 0);
     if (!c.per || c.zero) continue;
     let sc;
@@ -2942,7 +2966,7 @@ function simAuto(B, i) {
       const ko = fixed ? +(fixed(A, T) >= hp) : c.tot.filter(x => x >= hp).length / c.tot.length;
       const avg = fixed ? fixed(A, T) : c.avg;
       sc = simAcc(B, A, T, n, md) * (ko + (1 - ko) * 0.8 * Math.min(avg, hp) / hp);
-      if (fx.ch && !simNoCharge(B, n)) sc *= 0.5;
+      if (fx.ch && !simNoCharge(B, A, n)) sc *= 0.5;
       if ((fx.rc || fx.mb) && ko < 1) sc *= 0.7;
       if (fx.sd) sc *= 0.3;
       else if (AUTO_EXCLUDE.has(n) && !fx.ch && !fx.rc && !fx.mb) sc *= 0.3;
@@ -2989,18 +3013,18 @@ function simMove(B, a, act) {
   const n = A.moves[act.slot], md = moveData(n), fx = simFx(n);
   B.mv[a] = n;
   const stop = k => { E[k] = 1; A.fail = true; A.chg = -1; A.semi = false; };
-  if (A.flinch) { stop('flinch'); if (A.ab === 'Steadfast') simBoost(B, A, {spe: 1}, A); return; }
+  // in the game's order: sleep and freeze, then flinching, then paralysis (1 in 8 in Champions)
   if (A.status === 'slp') { if (--A.slp > 0) { stop('slp'); return; } A.status = ''; }
-  if (A.status === 'frz') { if (!fx.df && !(R.rnd() < 0.2)) { stop('frz'); return; } A.status = ''; }
-  if (A.status === 'par' && R.luck && R.rnd() < 0.25) { stop('para'); return; }
+  if (A.status === 'frz') { if (!fx.df && --A.frz > 0 && !(R.rnd() < 0.25)) { stop('frz'); return; } A.status = ''; }
+  if (A.flinch) { stop('flinch'); if (A.ab === 'Steadfast') simBoost(B, A, {spe: 1}, A); return; }
+  if (A.status === 'par' && R.luck && R.rnd() < 0.125) { stop('para'); return; }
   if (act.locked) E.locked = 1;
   if (A.lock < 0 && (SIM_CHOICE.has(A.item) || A.ab === 'Gorilla Tactics')) A.lock = act.slot;
   // the charging turn (Solar Beam skips it in the sun; Fly, Dig and the like are out of reach meanwhile)
-  if (fx.ch && !act.cont && !simNoCharge(B, n)) {
-    A.chg = act.slot; A.semi = fx.ch === 2;
+  if (fx.ch && !act.cont) {
+    // Meteor Beam and Electro Shot raise Sp. Atk as they start (Electro Shot then fires at once in the rain)
     if (n === 'Meteor Beam' || n === 'Electro Shot') simBoost(B, A, {spa: 1}, A);
-    E.charge = 1;
-    return;
+    if (!simNoCharge(B, A, n)) { A.chg = act.slot; A.semi = fx.ch === 2; E.charge = 1; return; }
   }
   if (act.cont) { A.chg = -1; A.semi = false; }
   simUse(B, a, act, n, md, fx);
@@ -3016,12 +3040,15 @@ function simUse(B, a, act, n, md, fx) {
   const fail = (A.item === 'Assault Vest' && status) || (fx.fo && A.out > 1) ||
     (['Sucker Punch', 'Thunderclap'].includes(n) && (T.moved || !ta || ta.kind !== 'move' || moveData(T.moves[ta.slot]).category === 'Status')) ||
     (n === 'Dream Eater' && T.status !== 'slp') || (n === 'Focus Punch' && A.hurt) ||
-    (atFoe && act.pri > 0 && B.R.F.terrain === 'Psychic' && simGround(B, T)) ||
+    (atFoe && simPriBlock(B, A, T, act.pri)) ||
+    (n === 'Upper Hand' && (T.moved || !ta || ta.kind !== 'move' || !(ta.pri > 0) || moveData(T.moves[ta.slot]).category === 'Status')) ||
     (atFoe && status && A.ab === 'Prankster' && T.types.includes('Dark'));
   if (fail) { E.fail = 1; A.fail = true; crash(); return; }
   if (atFoe) {
     const pr = T.prot && SIM_PROT[T.prot];
-    if (pr && (!status || pr[0]) && !fx.bp && !(A.ab === 'Unseen Fist' && md.flags && md.flags.contact)) {
+    // Unseen Fist (Mega Golurk) and Piercing Drill (Mega Excadrill): a contact move gets through, for 1/4 of the damage
+    act.thru = !!pr && !status && !fx.bp && ['Unseen Fist', 'Piercing Drill'].includes(A.ab) && !!(md.flags && md.flags.contact);
+    if (pr && (!status || pr[0]) && !fx.bp && !act.thru) {
       E.blocked = 1; A.fail = true;
       if (md.flags && md.flags.contact && A.ab !== 'Long Reach') {
         const x = pr[1];
@@ -3062,9 +3089,11 @@ function simStatusMove(B, a, n, md, fx, atFoe) {
   let did = false;
   if (fx.st && simSetStatus(B, src, dst, fx.st)) { did = true; if (dst === T) E['gave:' + fx.st] = 1; }
   if (fx.tb && atFoe && simBoost(B, dst, fx.tb, src)) { did = true; E[Object.values(fx.tb).some(v => v < 0) ? 'drop' : 'boost'] = 1; }
-  if (fx.sb && !(n === 'Curse' && A.types.includes('Ghost')) && simBoost(B, A, fx.sb, A)) { did = true; E.boost = 1; }
+  // the weather its own moves go by (Mega Sol: sun): Growth raises twice as much, these heals change
+  const w = simWx(B, A);
+  if (fx.sb && !(n === 'Curse' && A.types.includes('Ghost')) && simBoost(B, A, n === 'Growth' && w === 'Sun' ? {atk: 2, spa: 2} : fx.sb, A)) { did = true; E.boost = 1; }
   let heal = fx.h || 0;
-  if (['Moonlight', 'Synthesis', 'Morning Sun'].includes(n)) heal = F.weather === 'Sun' ? 2 / 3 : F.weather ? 0.25 : 0.5;
+  if (['Moonlight', 'Synthesis', 'Morning Sun'].includes(n)) heal = w === 'Sun' ? 2 / 3 : w ? 0.25 : 0.5;
   if (heal && A.hp < A.mx) { simHeal(A, Math.round(A.mx * heal)); did = true; E.heal = 1; }
   if (fx.sub && !A.sub && A.hp > Math.floor(A.mx / 4)) { simHurt(B, A, Math.floor(A.mx / 4), true); A.sub = Math.floor(A.mx / 4); did = true; E.subMade = 1; }
   if (n === 'Rest' && A.hp < A.mx && A.status !== 'slp') {
@@ -3104,6 +3133,9 @@ function simAttack(B, a, act, n, md, fx) {
     if (md.hasCrashDamage) simHurt(B, A, Math.floor(A.mx / 2));
     return;
   }
+  if (act.thru) E.thru = 1;
+  // a Normal Gem is used up by the first Normal-type move that gets this far (it powers every hit of that move)
+  const gem = A.item === 'Normal Gem' && c.ty === 'Normal';
   // how many hits: 2-5 hits land 2, 3, 4 or 5 times (35:35:15:15), Skill Link always 5
   let hits = c.per.length;
   if (c.hr && c.hr[0] !== c.hr[1] && !md.multiaccuracy && A.ab !== 'Skill Link') {
@@ -3114,12 +3146,13 @@ function simAttack(B, a, act, n, md, fx) {
   const fixed = SIM_FIXED[n];
   // dealt: the damage rolled (what the turn table shows); lost: the HP the target or its substitute actually lost,
   // which is what draining, recoil and Shell Bell go by
-  let dealt = 0, lost = 0, toSub = 0, held = '';
+  let dealt = 0, lost = 0, toSub = 0, held = '', landed = false;
   for (let h = 0; h < hits && T.hp > 0 && A.hp > 0; h++) {
     // Triple Axel, Population Bomb: each hit after the first can miss
     if (h > 0 && md.multiaccuracy && R.luck && A.ab !== 'Skill Link' && R.rnd() >= simAcc(B, A, T, n, md)) break;
     const row = c.per[h] || c.per[c.per.length - 1];
     let d = fixed ? fixed(A, T) : row[Math.floor(R.rnd() * row.length)];
+    if (act.thru && !fixed) d = Math.max(1, Math.floor((d * 1024 + 2047) / 4096)); // through Protect: 1/4
     if (T.sub && !bypass) {
       // a substitute takes the hit; once it breaks, the next hits reach the Pokémon
       lost += Math.min(d, T.sub); T.sub -= d; toSub += d;
@@ -3127,6 +3160,7 @@ function simAttack(B, a, act, n, md, fx) {
       continue;
     }
     const before = T.hp;
+    landed = true;
     if (T.disg && !brk) {
       // Disguise takes the first hit: it loses 1/8 of its HP instead
       T.disg = false; E['disg:' + T.ab] = 1;
@@ -3136,6 +3170,11 @@ function simAttack(B, a, act, n, md, fx) {
         if (T.endure) { d = T.hp - 1; held = 'm:Endure'; } else if (T.hp >= T.mx && T.ab === 'Sturdy' && !brk) { d = T.hp - 1; held = 'a:Sturdy'; } else if (T.hp >= T.mx && T.item === 'Focus Sash' && T.ab !== 'Klutz') { d = T.hp - 1; held = 'i:Focus Sash'; simLoseItem(B, T); } else if (T.item === 'Focus Band' && R.luck && R.rnd() < 0.1) { d = T.hp - 1; held = 'i:Focus Band'; }
       }
       lost += Math.min(d, T.hp); T.hp -= d; dealt += d;
+      // a resist berry halved this hit (the calc halves only the first hit of a move): it is eaten
+      if (SIM_RESIST[T.item] === c.ty && (c.eff > 1 || c.ty === 'Normal') && !simUnnerved(B, T)) {
+        E['wp:' + T.item] = 1; simLoseItem(B, T);
+        if (T.ab === 'Cheek Pouch' && T.hp > 0) simHeal(T, Math.floor(T.mx / 3));
+      }
     }
     T.hurt = true; T.hitBy = true;
     if (T.hp > 0) {
@@ -3146,18 +3185,20 @@ function simAttack(B, a, act, n, md, fx) {
       if (T.ab === 'Weak Armor' && c.cat === 'Physical') simBoost(B, T, {def: -1, spe: 2}, T);
       if (T.ab === 'Electromorphosis') T.abOn = true;
       if (T.status === 'frz' && (c.ty === 'Fire' || SIM_THAW.has(n))) T.status = '';
-      simAfterLoss(B, T, before);
+      simAfterLoss(B, T, before, true);
     }
+    if (T.ab === 'Spicy Spray' && A.hp > 0) simSetStatus(B, T, A, 'brn'); // Mega Scovillain burns whoever hits it
     if (contact && A.hp > 0) {
       if (T.item === 'Rocky Helmet') simHurt(B, A, Math.floor(A.mx / 6));
       if (T.ab === 'Rough Skin' || T.ab === 'Iron Barbs') simHurt(B, A, Math.floor(A.mx / 8));
       if (SIM_CONTACT_ST[T.ab] && simChance(R, 30)) simSetStatus(B, T, A, SIM_CONTACT_ST[T.ab]);
       if ((T.ab === 'Gooey' || T.ab === 'Tangling Hair') && A.hp > 0) simBoost(B, A, {spe: -1}, T);
-      if (A.ab === 'Poison Touch' && T.hp > 0 && simChance(R, 30)) simSetStatus(B, A, T, 'psn');
+      if (A.ab === 'Poison Touch' && T.hp > 0 && T.ab !== 'Shield Dust' && simChance(R, 30)) simSetStatus(B, A, T, 'psn');
       if (T.hp <= 0 && T.ab === 'Aftermath') simHurt(B, A, Math.floor(A.mx / 4));
     }
   }
   if (held) E['hold:' + held] = 1;
+  if (gem) simLoseItem(B, A);
   B.dealt[a] += dealt;
   const tot = lost, sf = A.ab === 'Sheer Force' && md.secondaries;
   // what the user gets back or pays: draining, recoil, Life Orb, Shell Bell
@@ -3172,15 +3213,16 @@ function simAttack(B, a, act, n, md, fx) {
     if (A.item === 'Shell Bell') simHeal(A, Math.floor(tot / 8));
   }
   if (n === 'Final Gambit') A.hp = 0;
-  // added effects reach the Pokémon itself only (not a substitute), not with Sheer Force or on a Shield Dust holder
-  if (T.hp > 0 && dealt > 0) {
+  // added effects reach the Pokémon itself only (not a substitute; a hit Disguise takes counts), not with Sheer Force
+  // or on a Shield Dust holder
+  if (T.hp > 0 && landed) {
     if (!sf && !(T.ab === 'Shield Dust' && !brk)) {
       if (fx.ss) for (const [st, pct] of Object.entries(fx.ss)) if (simChance(R, pct)) { if (simSetStatus(B, A, T, st)) E['gave:' + st] = 1; break; }
       if (fx.tb && simBoost(B, T, fx.tb, A)) E.drop = 1;
       if (fx.bc && simChance(R, fx.bc[0]) && simBoost(B, T, fx.bc[1], A)) E.drop = 1;
       if (fx.fl && !T.moved && !(T.ab === 'Inner Focus' && !brk) && simChance(R, fx.fl)) T.flinch = true;
     }
-    if (!fx.fl && !T.moved && (A.item === "King's Rock" || A.ab === 'Stench') && !(T.ab === 'Inner Focus' && !brk) && simChance(R, 10)) T.flinch = true;
+    if (!fx.fl && !T.moved && (A.item === "King's Rock" || A.ab === 'Stench') && !((T.ab === 'Inner Focus' || T.ab === 'Shield Dust') && !brk) && simChance(R, 10)) T.flinch = true;
     if (n === 'Knock Off' && T.item && !(T.ab === 'Sticky Hold' && !brk) && !simStone(T)) { simLoseItem(B, T); E.knock = 1; }
     if (n === 'Clear Smog') for (const k in T.b) T.b[k] = 0;
     if (n === 'Salt Cure') T.salt = true;
@@ -3206,7 +3248,10 @@ function simEnd(B) {
     if (F.weather === 'Snow' && P.ab === 'Ice Body') simHeal(P, q(16));
   }
   for (const P of live()) if (F.terrain === 'Grassy' && simGround(B, P)) simHeal(P, Math.floor(P.mx / 16));
-  for (const P of live()) if (P.item === 'Leftovers') simHeal(P, Math.floor(P.mx / 16));
+  for (const P of live()) {
+    if (P.ab === 'Shed Skin' && P.status && simChance(R, 100 / 3)) P.status = ''; // before poison and burns hurt
+    if (P.item === 'Leftovers') simHeal(P, Math.floor(P.mx / 16));
+  }
   for (const P of ps) if (P.wish && P.wish.t === B.t) { simHeal(P, P.wish.n); P.wish = null; }
   for (const P of live()) {
     if (!P.seed || P.ab === 'Magic Guard') continue;
@@ -3221,12 +3266,12 @@ function simEnd(B) {
     } else if (P.status === 'brn') simHurt(B, P, Math.max(1, Math.floor(P.mx / (P.ab === 'Heatproof' ? 32 : 16))));
   }
   for (const P of live()) {
-    if (P.bind > 0) { simHurt(B, P, Math.floor(P.mx / 8)); P.bind--; }
-    if (P.salt && P.hp > 0) simHurt(B, P, Math.floor(P.mx / (P.types.includes('Water') || P.types.includes('Steel') ? 4 : 8)));
+    if (P.bind > 0) { simHurt(B, P, Math.floor(P.mx / (ps[1 - P.i].item === 'Binding Band' ? 6 : 8))); P.bind--; }
+    // Salt Cure in Champions: 1/16 a turn (Water and Steel types 1/8)
+    if (P.salt && P.hp > 0) simHurt(B, P, Math.floor(P.mx / (P.types.includes('Water') || P.types.includes('Steel') ? 8 : 16)));
   }
   for (const P of live()) {
     if (P.ab === 'Speed Boost') simBoost(B, P, {spe: 1}, P);
-    if (P.ab === 'Shed Skin' && P.status && simChance(R, 33)) P.status = '';
     if (ORB_STATUS[P.item] && !P.status) simSetStatus(B, null, P, ORB_STATUS[P.item]);
   }
 }
@@ -3236,16 +3281,23 @@ const simTurnRec = () => ({alive: 0, first: [0, 0], mv: [{}, {}], auto: [{}, {}]
 const simInc = (o, k) => { o[k] = (o[k] || 0) + 1; };
 const simMm = (r, v) => { if (v < r[0]) r[0] = v; if (v > r[1]) r[1] = v; };
 function simFresh(R, P) {
-  return {...P, b: {...P.b}, slp: P.status === 'slp' ? 2 + Math.floor(R.rnd() * 3) : 0, tox: 0, lock: -1, rech: false, chg: -1, semi: false, flinch: false,
+  return {...P, b: {...P.b}, slp: P.status === 'slp' ? (R.rnd() < 1 / 3 ? 2 : 3) : 0, frz: P.status === 'frz' ? 3 : 0, tox: 0, lock: -1, rech: false, chg: -1, semi: false, flinch: false,
     prot: '', protN: 0, protUsed: false, endure: false, moved: false, hurt: false, hitBy: false, fail: false, prevFail: false, seed: false, bind: 0, salt: false, wish: null, out: 0};
 }
 function simBattle(R) {
   const p = R.tpl.map(P => simFresh(R, P));
   const B = {R, p, t: 0, ev: [{}, {}], dealt: [0, 0], act: [null, null], mv: ['', '']};
-  // coming in: entry hazards, then Intimidate
+  // coming in (a Mega still in its old form): entry hazards, Toxic Spikes, Intimidate, then a terrain seed
   for (const P of p) if (P.haz) { const before = P.hp; P.hp = Math.max(0, P.hp - P.haz); simAfterLoss(B, P, before); }
   for (const P of p) if (P.tsp && P.hp > 0) simSetStatus(B, null, P, P.tsp);
   if (R.intim && p[0].hp > 0 && p[1].hp > 0) for (const P of p) if (P.ab === 'Intimidate') simIntim(B, P, p[1 - P.i]);
+  for (const P of p) if (P.seedB && P.hp > 0) { simLoseItem(B, P); simBoost(B, P, P.seedB, P); }
+  // Mega Evolution at the start of turn 1: the new ability takes over (Mega Manectric's Intimidate goes off)
+  if (p[0].hp > 0 && p[1].hp > 0) {
+    const mi = [];
+    for (const P of p) if (P.mAb) { if (P.mAb === 'Intimidate' && P.ab !== 'Intimidate') mi.push(P); P.ab = P.mAb; P.types = P.mTy; }
+    if (R.intim) for (const P of mi) simIntim(B, P, p[1 - P.i]);
+  }
   let end = 0, idle = 0;
   for (let t = 1; t <= SIM_MAX && p[0].hp > 0 && p[1].hp > 0; t++) {
     B.t = t;
@@ -3289,10 +3341,15 @@ function simSetup() {
   const F = JSON.parse(JSON.stringify(S.field));
   for (const fs of F.sides) { fs.isSR = false; fs.spikes = 0; fs.tspikes = 0; }
   const tpl = [0, 1].map(i => {
-    const s = S.sides[i], mx = statsOf(s).hp, ab = abilityOf(s);
-    return {i, base: JSON.parse(JSON.stringify(s)), mx, ab, types: typesOf(s).slice(), moves: s.moves.slice(), hp: Math.max(1, Math.round(mx * s.hp / 100)),
-      b: {atk: s.boosts.atk, def: s.boosts.def, spa: s.boosts.spa, spd: s.boosts.spd, spe: s.boosts.spe}, status: s.status || '', item: s.item || '', abOn: !!s.abOn,
-      sub: s.sub ? Math.floor(mx / 4) : 0, gl: !!s.glaive, disg: ab === 'Disguise', haz: hazDmg(i), tsp: tspikesSt(i)};
+    const s = S.sides[i], mx = statsOf(s).hp, ab = abilityOf(s), mega = formOf(s) !== s.base;
+    // the status an Orb gives comes at the end of turn 1; a Mega comes in as its old form and Mega Evolves at the start
+    // of turn 1, so what happens on entry (hazards, Toxic Spikes, Intimidate) goes by that form
+    const st = s.status && s.status === ORB_STATUS[s.item] ? '' : s.status || '', s0 = {...s, mega: false, status: st};
+    const e = inSandbox(S.sides.map((x, k) => (k === i ? s0 : x)), S.field, () => ({ab: abilityOf(s0), types: typesOf(s0).slice(), haz: hazDmg(i), tsp: tspikesSt(i)}));
+    const sd = SIM_SEED[s.item];
+    return {i, base: JSON.parse(JSON.stringify(s)), mx, ab: e.ab, mAb: mega ? ab : '', types: e.types, mTy: mega ? typesOf(s).slice() : null, moves: s.moves.slice(), hp: Math.max(1, Math.round(mx * s.hp / 100)),
+      b: {atk: s.boosts.atk, def: s.boosts.def, spa: s.boosts.spa, spd: s.boosts.spd, spe: s.boosts.spe}, status: st, item: s.item || '', abOn: !!s.abOn,
+      sub: s.sub ? Math.floor(mx / 4) : 0, gl: !!s.glaive, disg: ab === 'Disguise', haz: e.haz, tsp: e.tsp, seedB: sd && F.terrain === sd[0] ? sd[1] : null};
   });
   const plan = [0, 1].map(i => (S.sim.plan[i] || []).map(n => (n ? S.sides[i].moves.indexOf(n) : -1)));
   return {F, tpl, plan, luck: !!S.sim.luck, intim: !!S.sim.intim, rnd: simRng(20261209), C: new Map(), out: [0, 0, 0, 0], left: [0, 0], endT: [{}, {}], turns: [], n: 0};
@@ -3342,7 +3399,7 @@ function renderSim() {
   if (SIM.sig !== sig) simStart(sig);
   const R = SIM.res, fresh = !!R && R.sig === sig;
   const n0 = spName(formOf(S.sides[0])), n1 = spName(formOf(S.sides[1]));
-  const intimOk = S.sides.some(s => abilityOf(s) === 'Intimidate'), planned = o.plan.some(p => p.some(Boolean));
+  const intimOk = S.sides.some(s => abilityOf(s) === 'Intimidate' || abilityOf({...s, mega: false}) === 'Intimidate'), planned = o.plan.some(p => p.some(Boolean));
   h += `<div class="chips simopts"><button class="chip" type="button" data-act="simluck" aria-pressed="${o.luck}">${t('simLuck')}</button>` +
     (intimOk ? `<button class="chip" type="button" data-act="simint" aria-pressed="${o.intim}">${esc(t('simIntim', AB_N('Intimidate')))}</button>` : '') +
     (planned ? `<button class="chip" type="button" data-act="simreset">${t('simReset')}</button>` : '') + '</div>';
@@ -3366,10 +3423,12 @@ function renderSim() {
   // coming in
   const st = [];
   for (const i of [0, 1]) {
-    const P = R.tpl[i], nm = i ? n1 : n0;
+    const P = R.tpl[i], nm = P.mAb ? spName(S.sides[i].base) : i ? n1 : n0;
     if (P.haz) st.push(`${esc(nm)} ${t('simHaz', fmt(P.haz / P.mx * 100))}`);
     if (P.tsp) st.push(`${esc(nm)} ${t('simTspk', P.tsp)}`);
     if (R.intim && P.ab === 'Intimidate') st.push(`${esc(nm)} ${esc(AB_N('Intimidate'))}`);
+    if (P.seedB) st.push(`${esc(nm)} ${esc(ITEM_N(P.item))}`);
+    if (R.intim && P.mAb === 'Intimidate' && P.ab !== 'Intimidate') st.push(`${esc(i ? n1 : n0)} ${esc(AB_N('Intimidate'))}`);
   }
   if (st.length) h += `<p class="simsum"><b>${t('simStart')}</b> ${st.join(' · ')}</p>`;
   // turn by turn
